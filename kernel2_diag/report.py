@@ -66,10 +66,15 @@ def diagnose_event(sol: EventSolution, ctx: dict, rule: dict,
         if downgraded:
             unc = unc + " | LLM 解释槽降级, 仅数值与依据有效" if unc else "LLM 解释槽降级"
         out, ok, msg = _make_slot(sol, slot, obs, basis, text, unc, cited)
-        # verifier 打回 -> 降级保留数值, explanation 置空重过
-        if not ok and "provider-error" not in msg:
-            # 数值引用问题: 去掉 cited 值只留 formula 仍须有值; 直接降级记录
-            pass
+        # verifier 打回 -> 强制降级: 清空 LLM 解释段, 保留确定性数值/依据, 重过 verify
+        if not ok:
+            out.explanation = (
+                "【LLM 解释槽已降级】解释文本未通过 Verifier 红线/数值一致性校验，"
+                "已清空；仅 observation、basis 与 cited 的 SolutionTable 数值有效，"
+                "等级仍由 D07 纯代码给出。"
+            )
+            out, ok, msg = _make_slot(sol, slot, obs, basis, out.explanation, unc, cited)
+            downgraded = True
         slots[slot] = {"output": out.model_dump(), "verifier": msg, "ok": ok,
                        "downgraded": downgraded}
         traces.append({"slot": slot, "prompt_version": prompt_version,

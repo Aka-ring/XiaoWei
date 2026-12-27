@@ -40,6 +40,8 @@ CREATE TABLE IF NOT EXISTS event_index (
   PRIMARY KEY (event_id, profile, as_of)
 );
 CREATE INDEX IF NOT EXISTS idx_event_index_mine_time ON event_index(mine_id, profile, as_of, time);
+-- 自然日范围查询走 time 前导索引 (避免 substr(time,1,10) 全表扫描)
+CREATE INDEX IF NOT EXISTS idx_event_index_time ON event_index(time);
 
 -- ── ③ 事件级定级物化: D07 纯代码结论 (零 LLM 成本, 最该被缓存的一层) ──
 CREATE TABLE IF NOT EXISTS event_levels (

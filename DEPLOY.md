@@ -1,7 +1,7 @@
 # 小微 V4 · GitHub + Vercel + Render 部署（Python 原生，无 Docker）
 
 ## 仓库结构（单仓双服务）
-- `frontend/`：Next.js 14，只含 K3 / K4 / K5 三页 → **Vercel**
+- `frontend/`：Next.js 14，蓝白生产态单页工作台（K4/K5 仅按需内联，不进导航） → **Vercel**
 - 根目录 Python 包：`app/`、`harness/`、`mcp_server/`、`knowledge/`、`kernel1_solver/`、`kernel2_diag/`、`kernel3_agent/`、`store/`、`precomputed/`、`data/` → **Render Web Service**
 
 ## 1. GitHub

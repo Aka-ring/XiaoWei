@@ -12,6 +12,8 @@ import json
 import sqlite3
 from pathlib import Path
 
+from harness import cache as C
+
 ROOT = Path(__file__).resolve().parents[1]
 ANCHOR_ID = "PYHASALMI_catalog_7059_seismic_events_00001"
 MANIFEST_PATH = ROOT / "knowledge" / "data" / "knowledge_manifest.json"
@@ -126,7 +128,8 @@ def verify(manifest_path: Path = MANIFEST_PATH, rag_db: Path | None = None) -> d
                              "calibration", "case") and not e["rag_indexed"]:
             p = ROOT / e["source_ref"]
             if p.exists() and p.is_file():
-                assert sha256_file(p) == e["sha256"], f"sha256 drift {e['doc_id']}"
+                assert C.cached_file_check(p, compute=lambda p=p: sha256_file(p)) == e["sha256"], \
+                    f"sha256 drift {e['doc_id']}"
         elif e["category"] == "rag_doc":
             assert e["sha256"] == hashlib.sha256(
                 (e["title"] + "\n" + _rag_body(rag_db, e["doc_id"])).encode("utf-8")

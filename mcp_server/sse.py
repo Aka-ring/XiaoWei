@@ -10,6 +10,7 @@ import asyncio
 import json
 import uuid
 
+import anyio
 from fastapi import APIRouter, Header, HTTPException, Request
 from fastapi.responses import StreamingResponse
 
@@ -61,15 +62,15 @@ async def messages(request: Request, session_id: str,
     if q is None:
         raise HTTPException(404, "unknown MCP SSE session")
     body = await request.json()
-    resp = MCP.handle(body)
+    resp = await anyio.to_thread.run_sync(MCP.handle, body)
     await q.put(resp)
     return {"accepted": True, "id": body.get("id") if isinstance(body, dict) else None}
 
 
 @router.post("/rpc")
 async def rpc(request: Request, x_mcp_api_key: str | None = Header(default=None)):
-    """同步 JSON-RPC 2.0 端点 (K4 页面实调与 CI 测试)."""
+    """同步 JSON-RPC 2.0 端点 (K4 页面实调与 CI 测试), 卸载到线程池避免阻塞事件循环。"""
     if not MCP.check_api_key({"x-mcp-api-key": x_mcp_api_key or ""}):
         raise HTTPException(401, "invalid MCP_API_KEY")
     body = await request.json()
-    return MCP.handle(body)
+    return await anyio.to_thread.run_sync(MCP.handle, body)

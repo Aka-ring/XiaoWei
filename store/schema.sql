@@ -99,8 +99,10 @@ CREATE TABLE IF NOT EXISTS llm_traces (
   temp REAL,
   input_refs TEXT,
   output_json TEXT,
-  verifier_result TEXT
+  verifier_result TEXT,
+  seq INTEGER
 );
+CREATE INDEX IF NOT EXISTS idx_llm_traces_audit_seq ON llm_traces(audit_id, seq);
 
 -- K3 action log (P1: dispatch后三Agent spec落盘, ARCH §4.3)
 CREATE TABLE IF NOT EXISTS agent_action_log (

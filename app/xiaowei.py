@@ -22,7 +22,7 @@ def xiaowei_health():
         "ok": True,
         "product": "小微",
         "mine_id": "pyhasalmi",
-        "pages": ["/k3", "/k4", "/k5"],
+        "pages": ["/"],
         "mcp_tools": len(MCP.TOOL_SCHEMAS),
         "protocol_version": MCP.PROTOCOL_VERSION,
     }

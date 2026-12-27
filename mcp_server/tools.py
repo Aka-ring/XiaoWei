@@ -20,6 +20,7 @@ from store import paths as P
 from store import serving as S
 from store import adapters as AD
 
+from harness import cache as C
 from harness import traces as T
 from knowledge import rag as KRAG
 
@@ -116,44 +117,96 @@ def get_solution(args: dict) -> dict:
             "unavailable": getattr(sol, "unavailable", [])}
 
 
+def _approved_task(approval_id: str) -> dict:
+    """读取已审批 HITL 任务; 任何字段缺失或状态不为 APPROVED 一律 403。"""
+    db = T.hitl_db_path()
+    T.ensure_schema(db)
+    con = sqlite3.connect(str(db))
+    con.row_factory = sqlite3.Row
+    try:
+        row = con.execute("SELECT approval_id,event_id,contract_hash,status,approved,approver"
+                          " FROM hitl_tasks WHERE approval_id=?", (approval_id,)).fetchone()
+    finally:
+        con.close()
+    if row is None:
+        raise ToolError(403, "dispatch forbidden: unknown approval_id")
+    d = dict(row)
+    if d["status"] != "APPROVED" or d["approved"] != 1:
+        raise ToolError(403, f"dispatch forbidden: status={d['status']} (HITL approval required)")
+    return d
+
+
+def _event_d07(event_id: str) -> tuple[str, str, str | None]:
+    """从 K1/K2 只读真值派生 D07 等级与 L-SD 质量旗; 不接受调用方声明。"""
+    _, _, sol = _solve(event_id)
+    level, reason = d07_level(sol, _rule())
+    sd = sol.buckets.get("L", {}).get("L-SD")
+    return level, reason, (sd.quality_flag if sd else None)
+
+
+def _digest(bounds: dict) -> str:
+    return hashlib.sha256(
+        json.dumps(bounds, sort_keys=True, default=str).encode()).hexdigest()[:16]
+
+
 def dispatch_drone(args: dict) -> dict:
-    """无人机派发: propose -> contract -> HITL 审批 -> hash 比对 -> dispatch."""
+    """无人机派发: 严格绑定已审批 HITL 任务 + D07 真值 + contract_hash + 围栏门控."""
     _require_mine(args)
-    for k in ("event_id", "level", "approval_id", "contract_hash"):
-        if not args.get(k):
-            raise ToolError(-32602, f"{k} required")
-    event_id, level = args["event_id"], args["level"]
-    flag = args.get("flag", "UNCALIBRATED")
+    approval_id = args.get("approval_id")
+    if not approval_id:
+        raise ToolError(-32602, "approval_id required")
+    task = _approved_task(approval_id)
+    event_id = task["event_id"]
+    level, _, flag = _event_d07(event_id)
+    if level in ("LOW", "UNKNOWN"):
+        raise ToolError(403, "dispatch forbidden: D07 LOW/UNKNOWN default no drone")
+
     bounds = _bounds()
     prop = propose(event_id, level, flag)
     if prop is None:
         raise ToolError(403, "dispatch forbidden: LOW/UNKNOWN default no drone")
-    digest = hashlib.sha256(
-        json.dumps(bounds, sort_keys=True, default=str).encode()).hexdigest()[:16]
+    digest = _digest(bounds)
     c = contract(prop, _rule().get("rule_version", PROFILE), digest)
-    if args["contract_hash"] != c["contract_hash"]:
+    if args.get("contract_hash") != c["contract_hash"] or c["contract_hash"] != task["contract_hash"]:
         raise ToolError(403, "dispatch forbidden: contract_hash mismatch (proposal tampered)")
+    waypoints = args.get("waypoints") or []
+    if not isinstance(waypoints, list) or any(
+        not isinstance(wp, (list, tuple)) or len(wp) != 2 or
+        not all(isinstance(v, (int, float)) for v in wp) for wp in waypoints
+    ):
+        raise ToolError(-32602, "waypoints must be a list of [x, y] pairs")
+    fence = bounds.get("geofence_xy")
+    fence_ok = not fence or all(min(p[0] for p in fence) <= wp[0] <= max(p[0] for p in fence)
+                                and min(p[1] for p in fence) <= wp[1] <= max(p[1] for p in fence)
+                                for wp in waypoints)
+    try:
+        altitude_m = float(args.get("altitude_m", bounds.get("alt_max_m", 120.0)))
+    except (TypeError, ValueError):
+        raise ToolError(-32602, "altitude_m must be numeric")
     fp = {"event_id": event_id, "action": prop["action"], "model": args.get("model", "M300"),
-          "waypoints": args.get("waypoints", []),
-          "altitude_m": float(args.get("altitude_m", bounds.get("max_altitude_m", 120))),
+          "waypoints": waypoints, "altitude_m": altitude_m,
           "payload": args.get("payload", "camera"),
-          "geofence_ok": True, "bounds_ok": True}
+          "geofence_ok": bool(fence_ok), "bounds_ok": True}
     ok, msg = verify_drone(fp, level, bounds)
     if not ok:
         raise ToolError(403, msg)
     db = T.hitl_db_path()
     T.ensure_schema(db)
     try:
-        out = dispatch(db, args["approval_id"], c["contract_hash"])
+        out = dispatch(db, approval_id, c["contract_hash"],
+                       bounds_check={"geofence_ok": fp["geofence_ok"], "bounds_ok": fp["bounds_ok"]})
     except (PermissionError, ValueError) as e:
         raise ToolError(403, str(e))
-    audit_id = args.get("audit_id") or T.new_audit_id()
-    T.write_action(c["contract_hash"], args["approval_id"], audit_id,
+    audit_id = T.new_audit_id()
+    T.write_audit(audit_id, event_id, {"D07": f"{level}:HITL approved by {task['approver']}",
+                                       "approval_id": approval_id, "contract_hash": c["contract_hash"]})
+    T.write_action(c["contract_hash"], approval_id, audit_id,
                    "drone", fp, msg)
     T.write_span(audit_id, "K3.Dispatch", out,
-                 verifier_result=msg, input_refs=args["approval_id"])
+                 verifier_result=msg, input_refs=approval_id)
     return {"proposal": prop, "contract": c, "dispatch": out,
-            "verifier": msg, "bounds_digest": digest}
+            "verifier": msg, "bounds_digest": digest, "audit_id": audit_id,
+            "approver": task["approver"]}
 
 
 def propose_drone(args: dict) -> dict:
@@ -186,11 +239,34 @@ def propose_drone(args: dict) -> dict:
 
 def approve_drone(args: dict) -> dict:
     _require_mine(args)
+    approval_id = args.get("approval_id")
+    if not approval_id:
+        raise ToolError(-32602, "approval_id required")
     db = T.hitl_db_path()
     T.ensure_schema(db)
-    approve_drone_ = args.get("approved", True)
-    decide(db, args["approval_id"], bool(approve_drone_), args.get("approver", "mine-chief"))
-    return {"approval_id": args["approval_id"], "approved": bool(approve_drone_)}
+    con = sqlite3.connect(str(db))
+    try:
+        row = con.execute("SELECT event_id,contract_hash,status FROM hitl_tasks WHERE approval_id=?",
+                          (approval_id,)).fetchone()
+    finally:
+        con.close()
+    if row is None:
+        raise ToolError(403, "HITL approval forbidden: unknown approval_id")
+    event_id, contract_hash, status = row
+    if status != "PENDING":
+        raise ToolError(403, f"HITL approval forbidden: status={status} (must be PENDING)")
+    approved = args.get("approved", True)
+    approver = str(args.get("approver") or "mine-chief")[:80]
+    decide(db, approval_id, bool(approved), approver)
+    audit_id = T.new_audit_id()
+    T.write_audit(audit_id, event_id, {"HITL": "APPROVED" if approved else "REJECTED",
+                                       "approval_id": approval_id,
+                                       "contract_hash": contract_hash, "approver": approver})
+    T.write_span(audit_id, "K3.HITL", {"approval_id": approval_id, "approved": bool(approved),
+                                       "approver": approver, "contract_hash": contract_hash},
+                 verifier_result="hitl decision recorded", input_refs=approval_id)
+    return {"approval_id": approval_id, "approved": bool(approved),
+            "approver": approver, "audit_id": audit_id}
 
 
 def generate_3d_evolution(args: dict) -> dict:
@@ -207,13 +283,14 @@ def generate_3d_evolution(args: dict) -> dict:
             ids = [r[0] for r in con.execute(
                 "SELECT event_id FROM serving_window_members WHERE window_id=? ORDER BY event_id LIMIT 300",
                 (window_id,))]
-        q = ("SELECT event_id,x,y,z,ml,e,time FROM event_index"
+        q = ("SELECT event_id,x,y,z,ml,e,time,is_blast FROM event_index"
              " WHERE event_id IN (%s)" % ",".join("?" * len(ids))) if ids else None
         coords = {}
         if q:
             for r in con.execute(q, ids):
                 coords[r[0]] = {"x": r[1], "y": r[2], "z": r[3],
-                                "ml": r[4], "e": r[5], "time": r[6]}
+                                "ml": r[4], "e": r[5], "time": r[6],
+                                "is_blast": r[7]}
     finally:
         con.close()
     bounds = _bounds()
@@ -238,11 +315,50 @@ def generate_3d_evolution(args: dict) -> dict:
             "verifier": msg, "ok": ok, "audit_id": audit_id, "points": coords}
 
 
+def window_summary(args: dict) -> dict:
+    """时段微震概况: 复用服务层总览聚合 (D07 物化, 零重算, 零 LLM)."""
+    _require_mine(args)
+    from kernel2_diag.overview import overview_summary
+    wid = args.get("window_id") or "W60_real"
+    out = overview_summary(MINE_ID, wid)
+    if not out:
+        raise ToolError(-32602, f"window unavailable: {wid}")
+    return out
+
+
+@C.ttl_cache(120.0)
+def _day_summary_cached(day: str) -> dict | None:
+    from kernel2_diag.day_query import day_summary as _day
+    return _day(day)
+
+
+def day_summary(args: dict) -> dict:
+    """按自然日查询真值聚合 (只读 serving.sqlite, 零重算, 零 LLM)."""
+    _require_mine(args)
+    day = str(args.get("date", ""))
+    out = _day_summary_cached(day)
+    if out is None:
+        raise ToolError(-32602, f"no events for date {day} (available: 2010-10-01 .. 2011-03-31)")
+    return out
+
+
 def rag_search(args: dict) -> dict:
     _require_mine(args)
     q = args.get("query", "")
     limit = min(int(args.get("limit", 5)), 20)
     return KRAG.search_with_provenance(q, MINE_ID, limit)
+
+
+@C.ttl_cache(180.0)
+def _mine_knowledge_cached(topic: str) -> dict:
+    from knowledge.mine_brief import mine_knowledge as _kb
+    return _kb(topic)
+
+
+def mine_knowledge(args: dict) -> dict:
+    """矿山背景与产品能力只读知识卡 (服务层快照 + RAG 溯源, 零定级)."""
+    _require_mine(args)
+    return _mine_knowledge_cached(str(args.get("topic", "mine")))
 
 
 def get_audit_trace(args: dict) -> dict:
@@ -255,6 +371,9 @@ TOOL_FUNCS = {
     "dispatch_drone": dispatch_drone,
     "generate_3d_evolution": generate_3d_evolution,
     "get_solution": get_solution,
+    "window_summary": window_summary,
+    "day_summary": day_summary,
+    "mine_knowledge": mine_knowledge,
     "rag_search": rag_search,
     "get_audit_trace": get_audit_trace,
     "propose_drone": propose_drone,

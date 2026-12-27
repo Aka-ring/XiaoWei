@@ -39,6 +39,21 @@ TOOL_SCHEMAS: list[dict] = [
      "inputSchema": {"type": "object", "required": ["event_id", "mine_id"],
                      "properties": {"event_id": {"type": "string"},
                                     "mine_id": {"type": "string", "enum": ["pyhasalmi"]}}}},
+    {"name": "window_summary",
+     "description": "读取时段微震概况 (KPI / 窗口统计 / 趋势 / 待办, 复用 D07 物化, 零重算)",
+     "inputSchema": {"type": "object", "required": ["mine_id"],
+                     "properties": {"window_id": {"type": "string"},
+                                    "mine_id": {"type": "string", "enum": ["pyhasalmi"]}}}},
+    {"name": "day_summary",
+     "description": "按自然日 YYYY-MM-DD 查询当天微震真值 (等级/爆破/震级能量/分时趋势/事件清单, 零重算)",
+     "inputSchema": {"type": "object", "required": ["mine_id", "date"],
+                     "properties": {"date": {"type": "string"},
+                                    "mine_id": {"type": "string", "enum": ["pyhasalmi"]}}}},
+    {"name": "mine_knowledge",
+     "description": "矿山背景/产品能力只读知识卡 (服务层快照 + RAG 溯源; 不参与定级)",
+     "inputSchema": {"type": "object", "required": ["mine_id"],
+                     "properties": {"topic": {"type": "string"},
+                                    "mine_id": {"type": "string", "enum": ["pyhasalmi"]}}}},
     {"name": "rag_search",
      "description": "知识库检索 (FTS5 + mine_id 硬过滤 + 中英双查 + D06 引用溯源)",
      "inputSchema": {"type": "object", "required": ["query", "mine_id"],
@@ -67,6 +82,8 @@ TOOL_SCHEMAS: list[dict] = [
      "description": "小微自然语言意图路由 + MCP 工具调度 (纯代码路由 + Trace)",
      "inputSchema": {"type": "object", "required": ["text", "mine_id"],
                      "properties": {"text": {"type": "string"},
+                                    "context": {"type": "object",
+                                                "description": "会话级多轮上下文 (event_id/window_id/date/last_intent/last_result_kind/turn_count)"},
                                     "mine_id": {"type": "string", "enum": ["pyhasalmi"]}}}},
 ]
 
@@ -86,6 +103,26 @@ def _ok(id_, result) -> dict:
 
 def _err(id_, code: int, message: str) -> dict:
     return {"jsonrpc": "2.0", "id": id_, "error": {"code": code, "message": message}}
+
+
+def _sanitize_context(raw) -> dict | None:
+    """会话上下文字段白名单 + 长度约束; 防止客户端注入任意状态。"""
+    if not isinstance(raw, dict):
+        return None
+    keys = ("event_id", "window_id", "date", "last_intent", "last_result_kind", "turn_count")
+    out = {}
+    for k in keys:
+        v = raw.get(k)
+        if v is None:
+            continue
+        if k == "turn_count":
+            try:
+                out[k] = max(0, min(int(v), 10000))
+            except (TypeError, ValueError):
+                pass
+        elif isinstance(v, str):
+            out[k] = v[:120]
+    return out or None
 
 
 def _read_resource(uri: str) -> str:
@@ -129,7 +166,7 @@ def handle(req: dict) -> dict:
         args = params.get("arguments") or {}
         if name == "harness_route":
             try:
-                result = H.run(args.get("text", ""))
+                result = H.run(args.get("text", ""), _sanitize_context(args.get("context")))
                 return _ok(rid, {"content": [{"type": "text",
                                               "text": json.dumps(result, ensure_ascii=False, default=str)}],
                                  "isError": False, "structuredContent": result})

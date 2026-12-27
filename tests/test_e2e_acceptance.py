@@ -96,10 +96,10 @@ def test_frozen_snapshot_manifests_consistent():
 
 def test_health_and_deployment_contracts():
     h = c.get("/v1/xiaowei/health").json()
-    assert h["ok"] and h["pages"] == ["/k3", "/k4", "/k5"]
-    assert h["mine_id"] == MINE and h["mcp_tools"] >= 6
+    assert h["ok"] and h["pages"] == ["/"]
+    assert h["mine_id"] == MINE and h["mcp_tools"] == 12
     mh = c.get("/mcp/health").json()
-    assert mh["ok"] and mh["tools"] >= 6 and mh["resources"] == 3
+    assert mh["ok"] and mh["tools"] == 12 and mh["resources"] == 3
 
     # GitHub + Vercel + Render, 无 Docker
     deploy = (ROOT / "DEPLOY.md").read_text(encoding="utf-8")
@@ -124,6 +124,7 @@ def test_completion_matrix_all_milestones_passed():
         "M5": ("tests/test_k3_xiaowei.py", "三功能子视图 / 门控"),
         "M6": ("tests/test_k4_mcp_page.py", "tools/list / 实调 / 错误码 / SSE"),
         "M7": ("tests/test_e2e_acceptance.py", "全链 K3→K4→K5 / 部署冒烟"),
+        "M8": ("tests/test_prod_agent_ui.py", "生产态对话 / 按需 MCP/审计 / 主动无人机 / 蓝白配色"),
     }
     arch = (ROOT / "ARCH2.md").read_text(encoding="utf-8")
     for mid, (rel, desc) in matrix.items():

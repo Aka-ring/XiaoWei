@@ -71,8 +71,11 @@ def test_k5_metrics_match_four_audit_tables_and_thresholds_readonly():
 
 def test_k5_only_three_top_level_pages_in_navigation():
     nav = (FRONT / "lib" / "api.tsx").read_text(encoding="utf-8")
-    assert 'href: "/k3"' in nav and 'href: "/k4"' in nav and 'href: "/k5"' in nav
+    assert 'href: "/k3"' in nav
+    assert 'href: "/k4"' not in nav and 'href: "/k5"' not in nav
     assert 'href: "/k0"' not in nav and 'href: "/k1"' not in nav and 'href: "/k2"' not in nav
+    chat = (FRONT / "app" / "k3" / "Chat.tsx").read_text(encoding="utf-8")
+    assert "inline-audit-panel" in chat and "inline-mcp-panel" in chat
     routes = sorted(str(p.relative_to(FRONT / "app")) for p in (FRONT / "app").rglob("page.tsx"))
     assert set(routes) == {"k3/page.tsx", "k3/drone/page.tsx", "k3/evolution/page.tsx",
                            "k3/report/page.tsx", "k4/page.tsx", "k5/page.tsx", "page.tsx"}

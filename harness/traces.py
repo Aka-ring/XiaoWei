@@ -23,6 +23,7 @@ _SCHEMA_SQL = (ROOT / "store" / "schema.sql").read_text(encoding="utf-8")
 _SCHEMA_SQL = "\n".join(
     line for line in _SCHEMA_SQL.splitlines()
     if not ("idx_audit_event" in line and "as_of" in line)
+    and "idx_llm_traces_audit_seq" not in line
 )
 
 
@@ -52,7 +53,7 @@ def _ensure_hitl_audit_link(db_path: str | Path) -> None:
         con.execute("CREATE TABLE IF NOT EXISTS llm_traces ("
                     "trace_id TEXT PRIMARY KEY, audit_id TEXT, slot TEXT,"
                     " prompt_version TEXT, model TEXT, temp REAL,"
-                    " input_refs TEXT, output_json TEXT, verifier_result TEXT)")
+                    " input_refs TEXT, output_json TEXT, verifier_result TEXT, seq INTEGER, created_at TEXT)")
         con.commit()
     finally:
         con.close()
@@ -69,10 +70,12 @@ def ensure_schema(db_path: str | Path) -> None:
             cols = {r[1] for r in con.execute(f"PRAGMA table_info({table})")}
             missing = {"audit_log": {"as_of", "created_at"},
                        "hitl_tasks": {"decided_at"},
-                       "llm_traces": set(),
+                       "llm_traces": {"seq", "created_at"},
                        "agent_action_log": {"created_at"}}[table] - cols
             for col in missing:
-                con.execute(f"ALTER TABLE {table} ADD COLUMN {col} TEXT")
+                con.execute(f"ALTER TABLE {table} ADD COLUMN {col} TEXT" if col != "seq"
+                            else f"ALTER TABLE {table} ADD COLUMN seq INTEGER")
+        con.execute("CREATE INDEX IF NOT EXISTS idx_llm_traces_audit_seq ON llm_traces(audit_id, seq)")
         con.commit()
     finally:
         con.close()
@@ -102,18 +105,21 @@ def write_span(audit_id: str, slot: str, payload: dict,
                temp: float = 0.0, input_refs: str = "",
                verifier_result: str = "ok",
                db_path: str | Path | None = None) -> str:
-    """向 llm_traces 写一条 Span; 返回 trace_id. 结构性可审计, 不产生数值。"""
+    """向 llm_traces 写一条 Span; 返回 trace_id. 仅追加 seq/created_at 保证时序。"""
     db = db_path or audit_db_path()
     ensure_schema(db)
+    _ensure_hitl_audit_link(db)
     tid = "TR-" + uuid.uuid4().hex[:8].upper()
+    now = datetime.now(timezone.utc).isoformat()
     con = sqlite3.connect(str(db))
     try:
+        seq = con.execute("SELECT COALESCE(MAX(seq), 0) + 1 FROM llm_traces").fetchone()[0]
         con.execute(
             "INSERT OR REPLACE INTO llm_traces"
-            "(trace_id,audit_id,slot,prompt_version,model,temp,input_refs,output_json,verifier_result)"
-            " VALUES(?,?,?,?,?,?,?,?,?)",
+            "(trace_id,audit_id,slot,prompt_version,model,temp,input_refs,output_json,verifier_result,seq,created_at)"
+            " VALUES(?,?,?,?,?,?,?,?,?,?,?)",
             (tid, audit_id, slot, prompt_version, model, temp,
-             input_refs[:3000], _jd(payload), verifier_result))
+             input_refs[:3000], _jd(payload), verifier_result, seq, now))
         con.commit()
     finally:
         con.close()
@@ -160,7 +166,7 @@ def read_trace(audit_id: str | None = None, event_id: str | None = None,
         aids = [a["audit_id"] for a in audits]
         traces = []
         if aids:
-            q = "SELECT * FROM llm_traces WHERE audit_id IN (%s) ORDER BY trace_id" \
+            q = "SELECT * FROM llm_traces WHERE audit_id IN (%s) ORDER BY (seq IS NULL), seq, created_at, trace_id" \
                 % ",".join("?" * len(aids))
             traces = [dict(r) for r in con.execute(q, aids)]
         else:
@@ -182,7 +188,7 @@ def read_trace(audit_id: str | None = None, event_id: str | None = None,
                     if row:
                         d = dict(row)
                         audits = [d if a["audit_id"] == aid else a for a in audits]
-                q = "SELECT * FROM llm_traces WHERE audit_id IN (%s) ORDER BY trace_id" \
+                q = "SELECT * FROM llm_traces WHERE audit_id IN (%s) ORDER BY (seq IS NULL), seq, created_at, trace_id" \
                     % ",".join("?" * len(extra))
                 existing = {t["trace_id"] for t in traces}
                 for r in hcon.execute(q, extra):
@@ -196,14 +202,15 @@ def read_trace(audit_id: str | None = None, event_id: str | None = None,
             tasks = [dict(r) for r in hcon.execute(
                 "SELECT * FROM hitl_tasks ORDER BY approval_id DESC LIMIT 50")]
         actions = []
-        if event_id:
-            actions = [dict(r) for r in hcon.execute(
-                "SELECT * FROM agent_action_log WHERE spec_json LIKE ? LIMIT 50",
-                (f"%{event_id}%",))]
-        elif aids:
+        if aids:
             q = "SELECT * FROM agent_action_log WHERE audit_id IN (%s)" \
                 % ",".join("?" * len(aids))
             actions = [dict(r) for r in hcon.execute(q, aids)]
+        if event_id and not actions:
+            # 按事件精确关联已物化合约与 HITL 任务, 不用 spec_json LIKE 模糊匹配
+            q = ("SELECT a.* FROM agent_action_log a JOIN hitl_tasks h"
+                 " ON h.contract_hash=a.contract_hash WHERE h.event_id=? LIMIT 50")
+            actions = [dict(r) for r in hcon.execute(q, (event_id,))]
     finally:
         hcon.close()
     # 按 event_id 查询时补齐关联 contract 的审计 Traces (覆盖 K3.Dispatch 等 Span)
@@ -217,7 +224,7 @@ def read_trace(audit_id: str | None = None, event_id: str | None = None,
                     row = ac.execute("SELECT * FROM audit_log WHERE audit_id=?", (aid,)).fetchone()
                     if row and not any(x["audit_id"] == aid for x in audits):
                         audits.append(dict(row))
-                q = "SELECT * FROM llm_traces WHERE audit_id IN (%s) ORDER BY trace_id" \
+                q = "SELECT * FROM llm_traces WHERE audit_id IN (%s) ORDER BY (seq IS NULL), seq, created_at, trace_id" \
                     % ",".join("?" * len(extra_aids))
                 seen = {t["trace_id"] for t in traces}
                 for r in ac.execute(q, extra_aids):

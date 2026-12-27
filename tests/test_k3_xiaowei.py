@@ -70,8 +70,13 @@ def test_k3_evolution_frames_cap_and_w20_short_circuit():
     assert w60["ok"] is True and 0 < w60["spec"]["frames"] <= 300
     w20 = _tool("generate_3d_evolution", {"window_id": "W20_real", "mine_id": "pyhasalmi"})["result"]["structuredContent"]
     assert w20["spec"]["mode"] == "unknown-short" and w20["spec"]["frames"] == 0
+    assert w60["points"][w60["spec"]["ids"][0]]["time"]
+    assert "is_blast" in w60["points"][w60["spec"]["ids"][0]]
     src = (FRONT / "app" / "k3" / "evolution" / "Evolution.tsx").read_text(encoding="utf-8")
-    assert "N &lt; 50" in src and "非真 3D 引擎" in src
+    shared = (FRONT / "lib" / "evolution.tsx").read_text(encoding="utf-8")
+    chat = (FRONT / "app" / "k3" / "Chat.tsx").read_text(encoding="utf-8")
+    assert "N &lt; 50" in shared and "scatter3D" in shared and "echarts-gl" in shared
+    assert "EvolutionView" in src and "EvolutionView" in chat
 
 
 def test_k3_bff_via_fastapi_and_component_wiring():
@@ -85,6 +90,6 @@ def test_k3_bff_via_fastapi_and_component_wiring():
     assert sc["view"] == "/k3/report" and sc["ok"] is True
 
     chat = (FRONT / "app" / "k3" / "Chat.tsx").read_text(encoding="utf-8")
-    for token in ("chat-input", "chat-send", "data-testid={`example-${ex.label}`}",
-                  '"详细诊断报告"', '"是否派发无人机"', '"地质三维演进图"', "router.push(out.view)"):
+    for token in ("chat-input", "chat-send", "data-testid=\"capability-list\"",
+                  '"诊断任意事件"', '"无人机复核"', '"地质演进视图"', "harness_route"):
         assert token in chat, token

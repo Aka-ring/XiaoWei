@@ -128,7 +128,7 @@ Pyhäsalmi 专属知识资产分层与版本化，作为 RAG 的入库真源：
 
 1. **意图路由器（纯代码）** `harness/router.py`：
    - 正则 + 关键词 + 事件 ID/窗口 ID 抽取，输出 `{intent, event_id, window_id, tool, view, confidence}`。
-   - 意图覆盖范围：`diagnose_report`（详细诊断报告）、`dispatch_drone`（是否派发无人机）、`generate_3d_evolution`（地质三维演进图）、`get_solution`（查解算表）、`rag_search`（查知识库）、`get_audit_trace`（查审计）、`fallback_chat`（闲聊/澄清）。
+   - 意图覆盖范围：`diagnose_report`（详细诊断报告）、`dispatch_drone`（是否派发无人机）、`generate_3d_evolution`（地质三维演进图）、`get_solution`（查解算表）、`rag_search`（查知识库）、`get_audit_trace`（查审计）、`window_summary`（时段微震概况）、`mcp_info`（按需求展开 MCP 服务）、`fallback_chat`（闲聊/澄清）。
    - 路由不命中或低置信度 → 澄清话术，不擅自调用工具。
 2. **四段式 COT 与双温**：继承 `kernel2_diag/provider.py` 与 `prompts/*.md`：`观察 → 依据 → 解释 → 不确定性`；事实槽 `temp=0.0`，假设槽 `temp=0.7`；`prompt_version` 版本化落 `llm_traces`。
 3. **Verifier 门**：`kernel2_diag/verifier.py`（Pydantic + `red_lines.py` + `cited` 数值 `abs<1e-9` 回查）+ `kernel3_agent/verifier_{report,drone,3d}.py`；不过则降级 `LLM_UNAVAILABLE` 中文模板，不带异常堆栈。
@@ -153,6 +153,7 @@ Pyhäsalmi 专属知识资产分层与版本化，作为 RAG 的入库真源：
 | `dispatch_drone` | `event_id, level, approval_id, contract_hash, mine_id` | `proposal, contract, dispatch, verifier` | 未 APPROVED / hash 不符 / 越界 → 403 |
 | `generate_3d_evolution` | `window_id, event_ids, coords, mine_id` | `spec{mode,frames,ids,narration}, verifier, ok` | `N<50 → unknown-short` 不调 LLM；`frames<=300` |
 | `get_solution` | `event_id`, `mine_id` | `EventSolution{(W,E,L) cells, unavailable}` | 零 LLM，读预计算/现算 |
+| `window_summary` | `mine_id`, `window_id?` | `{kpi, cells, trend, todos}` | 复用服务层 D07 物化，零重算、零 LLM |
 | `rag_search` | `query`, `mine_id`, `limit?` | `hits[{doc_id,title,source_ref,...}]` | 无 `mine_id` 拒绝 |
 | `get_audit_trace` | `audit_id?`, `event_id?`, `mine_id` | `{audits, traces, tasks, actions}` | 只读，不产生新 `audit_id` |
 
@@ -162,32 +163,29 @@ Pyhäsalmi 专属知识资产分层与版本化，作为 RAG 的入库真源：
 
 ---
 
-## 5. 产品页面规格（仅三页）
+## 5. 产品页面规格（生产态单页工作台，蓝白配色）
 
-全局导航只保留：**K3 小微智能体交互** · **K4 MCP 服务演示** · **K5 审计 Trace**。视觉沿用墨青工业双主题（值守暗／汇报亮，圆角 16，中文优先，等宽数字），K0/K1/K2 对用户不可见。
+全局导航只展示「小微工作台」，不出现 K1–K5 编号；`/k4`、`/k5` 与 `/k3/*` 物理路由保留作按需调用与回归契约，但不进入主导航。视觉为蓝白生产配色（画布 `#f3f7ff`、卡片白、主蓝 `#1d4ed8`、正文 `#0f172a`），中文优先、等宽数字。
 
-### 5.1 K3 小微智能体交互页（`/k3`）
+### 5.1 小微生产工作台（`/k3`，根路径 `/` 自动进入）
 
-- **主区**：小微对话流。输入自然语言 → 显示小微回复 + 识别到的意图 + 调用的 MCP 工具 + 跳转入口（用户选「chat_to_pages」模式：小微路由后进入对应功能子视图，并保留对话上下文）。
-- **三功能子视图**（`/k3/report`、`/k3/drone`、`/k3/evolution`）：
-  1. **详细诊断报告**：四段中文报告、八步灯 D01–D08、D04/D05/D06 三槽四段式 COT 与 verifier 章、RAG supporting/contradicting 证据、红线角标（`MEDIUM+UNCALIBRATED → 视同高风险`）、一键进 K5 查 Trace。
-  2. **是否派发无人机**：propose 动作徽（`inspect_high / review_medium / none`）、contract 短 hash、围栏/高度/载荷白名单预检、HITL 二次确认（核对 hash）→ 审批放行 → dispatch 回执与 `agent_action_log`。
-  3. **地质三维演进图**：ECharts 散点平面投影 + 深度透明度示意（诚实标注非真 3D 引擎）、帧滑杆/播放/倍速、Top-K 事件 chips、`N<50` 灰屏短路卡、frame cap 300。
-- **快捷示例**：三句预设话术对应三功能，方便导师现场点击；锚点事件 `..._00001` 一键复核。
+- **三栏布局**：左侧能力导航（诊断单个事件、分析时段微震、地质演进视图、无人机复核、MCP 服务与工具、审计与调用链）、中央对话流、右侧当前上下文与安全边界。
+- **自然语言交互**：用户输入 → `harness/router.py` 纯代码意图路由 → MCP 工具 → 对话内结构化卡片：
+  1. **诊断报告卡**：等级徽章、D01–D08 摘要、四段式 COT（D04/D05/D06 切换）、RAG 证据溯源。
+  - **过程透明与多轮上下文**：每条回复附可折叠「小微推理过程」（识别意图 → 确定性工具 → 物理内核/物化快照 → Verifier 校验 → 风险门控 → 结论卡片，附真实耗时），请求时传入会话级 `context`（最近 `event_id / window_id / last_intent`），纯代码解析「它 / 这个事件 / 这段时间 / 继续」等指代并给出下一步追问建议；不让 LLM 规划工具、不编造数值。
+  2. **时段微震卡**：窗口 KPI、T-* 窗口统计、趋势柱状图、优先待核查事件（`window_summary`，复用于 W60_real 等窗口）。
+  3. **演进视图卡**：ECharts 平面投影 + 深度示意、帧滑杆/播放、N<50 短路提示、frames≤300。
+  4. **危险主动弹窗**：诊断或时段研判命中 MEDIUM/HIGH 管控区间时弹出「是否派发无人机复核」，走 propose → contract → HITL 审批 → contract_hash 门控 → dispatch 回执；不自动派发。
+- **按需展开**：仅当用户自然语言要求「MCP 服务 / 工具列表」或「审计 / Trace / 调用链」时，在对应消息下内联展开 MCP 控制台或 Trace 时间线/Span 面板（复用 K4Console / Audit 组件，无独立导航入口）。
+- 首屏无脚手架文案（不展示快捷示例标题、功能子视图列表、锚点真值卡）。
 
-### 5.2 K4 MCP 服务演示页（`/k4`）
+### 5.2 按需 MCP 控制台（`K4Console`，仅自然语言触发）
 
-- 左侧：`tools/list` 六工具卡片（入参/出参 Schema、门控说明），`resources` 清单。
-- 右侧：交互控制台——选工具 → 填 JSON 参数 → 发真实 `tools/call` → 展示 JSON-RPC 2.0 请求/响应原文、耗时、调用链（小微 → MCP → 内核 → 审计）、错误码解释。
-- 错误演示按钮：无 `mine_id`、未审批 dispatch、篡改 `contract_hash`、W20 3D 短路，均展示真实拒绝报文（体现安全门控）。
+`tools/list`（12 工具）、`resources/list`（3 资源）、JSON 参数 → 真实 `POST /mcp/rpc`，展示请求/响应报文、耗时、门控错误演示（缺 mine_id -32602、未审批 403、篡改 contract_hash 403、W20 短路）。
 
-### 5.3 K5 审计页（`/k5`，LangSmith / Langfuse 式）
+### 5.3 按需审计 Trace 面板（`Audit`，仅自然语言触发）
 
-- **Trace 时间线**：按 `audit_id` 或 `event_id` 查；一条 Trace 展开为 Span 树：`Xiaowei.Route → MCP.ToolCall → K1.Solve → K2.D04/D05/D06 → Verifier → D07 → K3.Contract → HITL → Dispatch`。
-- **Span 详情**：输入、输出、四段式 COT、`prompt_version`、`model`、`temp`、`verifier_result`、`cited` 回查明细、`contract_hash`、`approval_id`。
-- **指标看板**：Trace 总数、Verifier 通过率、`LLM_UNAVAILABLE` 降级率、红线违例数（目标 0）、决策复现率、审计/槽/审批/动作四表计数；阈值只读展示（无任何编辑按钮）。
-
----
+Trace 时间线、Span 详情、四段式 COT / Verifier / contract_hash、指标看板（Trace 数、Verifier 通过率、LLM 降级 Span、红线违例 0）与四表计数；阈值只读。
 
 ## 6. 云端双服务部署（GitHub + Vercel + Render，Python 原生无 Docker）
 
@@ -203,7 +201,7 @@ flowchart LR
 - **前端**：Vercel，Root Directory `frontend`，`npm run build`；`BACKEND_BASE_URL` 指向 Render 后端，`/bff/:path*` 代理到后端；密钥不进前端。
 - **后端**：Render Web Service（Python 3.11 原生，不用 Docker），Root Directory `.`；`pip install -r requirements.txt`，`uvicorn app.xiaowei:app --host 0.0.0.0 --port $PORT`，同源提供 `/v1/*` 与 `/mcp/rpc` / `/mcp/sse`；只读快照随 GitHub 仓库部署，环境变量 `MCP_API_KEY`、`DATABASE_URL`、`LLM_PROVIDER`、`DEEPSEEK_API_KEY`（或降级 `mock`）。
 - **无状态化**：本地 SQLite 仅作只读快照；新审计/HITL/动作日志写 Render Postgres（同一 schema，M7 适配 `store/db.py` 抽象）。容器重启不丢审计；未迁移的临时内存状态不作依赖；未接 Postgres 时重启会丢新增 Trace/HITL，只读物化快照不受影响。
-- **健康检查**：`GET /v1/xiaowei/health` 与 `GET /mcp/health`，返回三页清单、工具数、资源数与快照状态。
+- **健康检查**：`GET /v1/xiaowei/health` 与 `GET /mcp/health`，返回生产路由 `/`、工具数（12）、资源数与快照状态。
 
 ---
 
@@ -214,11 +212,12 @@ flowchart LR
 | M0 | 新工程 + `ARCH2.md` + 44 项基线回归 | 继承 `tests/*.py` | 44 passed；旧仓无改动 |
 | M1 | `scripts/precompute.py` + `precomputed/` | `tests/test_precompute.py` | `event_levels=8113`、锚点 `L-SD=89.51 UNCALIBRATED / MEDIUM`、W60 四项 T 真值、W20 `N_lt_50`、快照 sha256 固定 |
 | M2 | `knowledge/manifest.py` + `knowledge/rag.py` | `tests/test_kb_rag.py` | manifest 哈希与入库一致、`mine_id` 必填、跨矿拒绝、中英召回各 >=1、D06 证据集非空 |
-| M3 | `harness/router.py` + `mcp_server/`（stdio/SSE） | `tests/test_harness_mcp.py` | 全意图路由、`tools/list` 六工具、`tools/call` 三类真调、数值 `<1e-9`、无审批 403、hash 篡改 403 |
+| M3 | `harness/router.py` + `mcp_server/`（stdio/SSE） | `tests/test_harness_mcp.py` | 全意图路由、`tools/list` 十工具、`tools/call` 真调、数值 `<1e-9`、无审批 403、hash 篡改 403 |
 | M4 | K5 审计页 | `tests/test_k5_audit.py` + 前端单测 | Trace→Span 串通 `audit_id/trace_id/contract_hash`、指标与四表计数一致、阈值只读 |
 | M5 | K3 小微页 + 三子视图 | `tests/test_k3_xiaowei.py` + Playwright E2E | 自然语言触发三功能正确跳转、报告等级==D07、HITL 门控、3D `frames<=300`、W20 短路 |
-| M6 | K4 MCP 演示页 | `tests/test_k4_mcp_page.py` + E2E | 六工具可见、三类实调成功、四个错误演示返回真实拒绝报文、审计落盘 |
-| M7 | 全链验收 + 云部署 | `tests/test_e2e_acceptance.py` | 全测试绿、核验表 100%、线上 K3→K4→K5 冒烟通过 |
+| M6 | K4 MCP 演示页 | `tests/test_k4_mcp_page.py` + E2E | 十工具可见、实调成功、四个错误演示返回真实拒绝报文、审计落盘 |
+| M7 | 全链验收 + 云部署 | `tests/test_e2e_acceptance.py` | 全链 K3→K4→K5、部署冒烟 |
+| M8 | 生产形态重构 | `tests/test_prod_agent_ui.py` | 100% 门禁：蓝白配色、对话卡片、主动无人机弹窗、按需 K4/K5、时段总结真值 |
 
 ---
 

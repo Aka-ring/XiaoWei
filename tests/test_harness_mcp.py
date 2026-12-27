@@ -39,7 +39,9 @@ def test_router_full_intent_coverage_and_whitelist():
         assert d["mine_id"] == MINE
         assert d["confidence"] >= 0.75
     assert R.route("你好，今天天气怎么样")["intent"] == "fallback_chat"
-    assert R.INTENT_COVERAGE == set(samples) | {"fallback_chat"}
+    assert R.INTENT_COVERAGE == set(samples) | {"fallback_chat", "window_summary", "mcp_info", "day_summary", "mine_knowledge"}
+    assert R.route("分析一下最近这段时间的微震情况")["intent"] == "window_summary"
+    assert R.route("查看 MCP 工具列表")["intent"] == "mcp_info"
 
 
 def test_mcp_initialize_list_and_resources():

@@ -62,7 +62,9 @@ def generate(slot: str, prompt: str, temp: float = 0.0, n: int = 1,
         base = os.getenv("DEEPSEEK_BASE_URL" if provider == "deepseek" else "OPENAI_BASE_URL")
         key = os.getenv("DEEPSEEK_API_KEY" if provider == "deepseek" else "OPENAI_API_KEY")
         model = os.getenv("DEEPSEEK_MODEL" if provider == "deepseek" else "OPENAI_MODEL", "")
-        cli = OpenAI(base_url=base, api_key=key)
+        cli = OpenAI(base_url=base, api_key=key,
+                     timeout=float(os.getenv("LLM_TIMEOUT_S", "25")),
+                     max_retries=0)
         outs = []
         for _ in range(n):
             text: str | None = None
@@ -76,7 +78,7 @@ def generate(slot: str, prompt: str, temp: float = 0.0, n: int = 1,
                     failed = True
                     text = None
             if text is not None and not failed:
-                outs.append(text)
+                outs.append(_truncate_clean(text))
             else:
                 outs.append(
                     f"[{slot} {LLM_UNAVAILABLE}] 观察: 解算表数值见 observation; "

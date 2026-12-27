@@ -58,20 +58,20 @@ export default function Drone() {
           <div className="flex flex-wrap gap-2">
             <input value={eventId} onChange={(e) => setEventId(e.target.value)}
               data-testid="drone-event-input"
-              className="flex-1 min-w-[320px] rounded-xl border border-[#26464f] bg-[#081216] px-3 py-2 text-xs font-mono" />
+              className="flex-1 min-w-[320px] rounded-xl border border-[#bfd3f2] bg-[#f8fbff] px-3 py-2 text-xs font-mono" />
             <button onClick={propose} data-testid="drone-propose"
-              className="rounded-xl bg-[#0f766e] px-5 py-2 text-sm font-medium">生成处置建议</button>
+              className="rounded-xl bg-[#1d4ed8] px-5 py-2 text-sm font-medium">生成处置建议</button>
           </div>
           {prop && (
             <div className="mt-4 space-y-2 text-sm" data-testid="drone-proposal">
               <div className="flex items-center gap-3">
                 <LevelBadge level={prop.level} />
-                <span className="font-mono text-[#99f6e4]">action={prop.action}</span>
-                {prop.approval_id && <span className="text-xs text-[#7fa0a8] font-mono">approval={prop.approval_id}</span>}
+                <span className="font-mono text-[#1d4ed8]">action={prop.action}</span>
+                {prop.approval_id && <span className="text-xs text-[#5b6f8c] font-mono">approval={prop.approval_id}</span>}
               </div>
-              <p className="text-xs text-[#8fb1b8]">{prop.reason}</p>
+              <p className="text-xs text-[#5b6f8c]">{prop.reason}</p>
               {prop.contract && (
-                <div className="rounded-xl bg-[#0c1a20] p-3 text-xs font-mono space-y-1">
+                <div className="rounded-xl bg-[#f8fbff] p-3 text-xs font-mono space-y-1">
                   <div>contract_hash = {prop.contract.contract_hash}</div>
                   <div>bounds_digest = {prop.contract.bounds_digest}</div>
                 </div>
@@ -83,41 +83,41 @@ export default function Drone() {
 
         {prop?.contract && (
           <Card title="Step 2 · HITL 人工二次审批">
-            <p className="text-xs text-[#8fb1b8] mb-3">
+            <p className="text-xs text-[#5b6f8c] mb-3">
               核对 contract_hash 与围栏/高度/载荷白名单。未审批或 hash 不符时 dispatch 一律 403。
             </p>
             <div className="flex flex-wrap gap-2">
               <button onClick={() => approve(true)} data-testid="drone-approve"
-                className="rounded-xl bg-amber-700 hover:bg-amber-600 px-5 py-2 text-sm font-medium">
+                className="rounded-xl bg-amber-600 hover:bg-amber-700 px-5 py-2 text-sm font-medium">
                 审批通过并派发
               </button>
               <button onClick={() => approve(false)}
-                className="rounded-xl border border-[#26464f] px-4 py-2 text-sm">驳回</button>
+                className="rounded-xl border border-[#bfd3f2] px-4 py-2 text-sm">驳回</button>
               <button onClick={tamper} data-testid="drone-tamper"
-                className="rounded-xl border border-red-800 text-red-300 px-4 py-2 text-sm">
+                className="rounded-xl border border-red-800 text-red-700 px-4 py-2 text-sm">
                 演示：篡改 hash 被拒
               </button>
               {prop.audit_id && <Link href={`/k5?audit_id=${prop.audit_id}`}
-                className="text-xs text-[#5eead4] underline ml-auto self-center">K5 查此 Trace →</Link>}
+                className="text-xs text-[#1d4ed8] underline ml-auto self-center">K5 查此 Trace →</Link>}
             </div>
-            {err && <div data-testid="drone-error" className="mt-3 rounded-xl bg-red-950/60 border border-red-800 text-red-200 p-3 text-xs font-mono">{err}</div>}
+            {err && <div data-testid="drone-error" className="mt-3 rounded-xl bg-red-50 border border-red-200 text-red-700 p-3 text-xs font-mono">{err}</div>}
           </Card>
         )}
 
         {dispatch && (
           <Card title="Step 3 · Dispatch 回执">
-            <div className="text-sm text-[#99f6e4] mb-2">已通过 hash 比对与越界门控，动作已落 agent_action_log。</div>
+            <div className="text-sm text-[#1d4ed8] mb-2">已通过 hash 比对与越界门控，动作已落 agent_action_log。</div>
             <JsonView data={dispatch} />
           </Card>
         )}
       </div>
       <Card title="门控规则与诚实边界">
-        <ul className="text-xs text-[#8fb1b8] space-y-3 leading-5">
-          <li>• <span className="text-[#99f6e4]">MEDIUM + UNCALIBRATED</span> 视同 HIGH，走 inspect_high 管控分支。</li>
+        <ul className="text-xs text-[#5b6f8c] space-y-3 leading-5">
+          <li>• <span className="text-[#1d4ed8]">MEDIUM + UNCALIBRATED</span> 视同 HIGH，走 inspect_high 管控分支。</li>
           <li>• LOW / UNKNOWN 默认 <span className="font-mono">none</span>，不派发。</li>
           <li>• contract_hash 绑定 proposal + rule_version + bounds_digest，任一改动即拒绝。</li>
           <li>• 高度/围栏/载荷越界由 verifier_drone 纯代码拦截。</li>
-          <li>• 演示为受控门禁与回执，<span className="text-amber-300">不连接真实无人机硬件</span>。</li>
+          <li>• 演示为受控门禁与回执，<span className="text-amber-700">不连接真实无人机硬件</span>。</li>
         </ul>
       </Card>
     </div>
