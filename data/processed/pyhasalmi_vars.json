@@ -1,0 +1,11 @@
+{
+ "GDF_Pyhasalmi_blast_information.mat": {
+  "error": "GDF_Pyhasalmi_blast_information.mat: Catalog 非 struct（class=4）"
+ },
+ "GDF_PYHASALMI_drillhole_lithology.mat": {
+  "error": "GDF_PYHASALMI_drillhole_lithology.mat: Catalog 非 struct（class=4）"
+ },
+ "GDF_Pyhasalmi_mine_velocity_model.mat": {
+  "error": "GDF_Pyhasalmi_mine_velocity_model.mat: Catalog 非 struct（class=4）"
+ }
+}

@@ -1,0 +1,3089 @@
+{
+ "velocity_model": {
+  "Depth_km": [
+   -0.16,
+   3.0
+  ],
+  "Vp_kms": [
+   5.5,
+   5.5
+  ],
+  "Vs_kms": [
+   3.5,
+   3.5
+  ],
+  "interpretation": "uniform half-space over 0-3km: Vp=5.5km/s, Vs=3.5km/s; mu=rho*Vs^2 with rho=2700kg/m3 -> mu=33.075GPa",
+  "mu_Pa": 33075000000.0,
+  "vs_ms": 3500.0,
+  "vp_ms": 5500.0,
+  "rho_kgm3": 2700,
+  "source": "GDF_Pyhasalmi_mine_velocity_model.mat",
+  "quality": "OK_MEASURED"
+ },
+ "drillholes": {
+  "n_holes": 99,
+  "n_intervals": 10796,
+  "code_counts": {
+   "OB/Con/Sh-tect": 102,
+   "HVULK": 2558,
+   "EVULK": 1499,
+   "PG": 1135,
+   "EJ": 1293,
+   "KARSI": 30,
+   "SH-GEOL": 134,
+   "KGN": 418,
+   "PORFYYRIJUONET": 401,
+   "HVULK_EJ": 169,
+   "GRDR": 116,
+   "GNGR": 135,
+   "FEKPRMA": 5,
+   "KRDGN": 592,
+   "FEKMA": 13,
+   "AMFI": 103,
+   "SERL": 310,
+   "BTL": 317,
+   "TON": 100,
+   "KRDATFK": 220,
+   "SKCUKMA": 13,
+   "KVJ": 92,
+   "SERKVT": 635,
+   "CUKPRMA": 1,
+   "SKMA": 33,
+   "SKPRMA": 16,
+   "ZNSSKMA": 14,
+   "TLK": 6,
+   "QUATZI": 23,
+   "ZNSMA": 2,
+   "ZNSPRMA": 2,
+   "GRAN": 260,
+   "SKFEKMA": 5,
+   "": 2,
+   "GABRO": 15,
+   "ATFK": 27
+  },
+  "code_to_lith": {
+   "OB/Con/Sh-tect": "Overburden/concrete/Shear_tect",
+   "HVULK": "Felsic/Acid volcanic rock",
+   "EVULK": "Mafic volcanic rock",
+   "PG": "Pegmatite",
+   "EJ": "Mafic dike",
+   "KARSI": "Skarn",
+   "SH-GEOL": "Geological Shearing",
+   "KGN": "Mica gneiss",
+   "PORFYYRIJUONET": "Porphyry veins",
+   "HVULK_EJ": "Felsic volcanic rock with mafic dikes",
+   "GRDR": "Granodiorite",
+   "GNGR": "Gneissic Granite",
+   "FEKPRMA": "Disseminated pyrrhotite ore",
+   "KRDGN": "Cordierite gneiss",
+   "FEKMA": "Pyrrhotite ore",
+   "AMFI": "Amphibolite",
+   "SERL": "Sericite schist",
+   "BTL": "Biotite schist",
+   "TON": "Tonalite",
+   "KRDATFK": "Cordierite-anthophyllite rock",
+   "SKCUKMA": "pyrite chalcopyrite ore",
+   "KVJ": "Quartz vein",
+   "SERKVT": "Sericite quartzite",
+   "CUKPRMA": "Disseminated chalcopyrite ore",
+   "SKMA": "Pyrite ore",
+   "SKPRMA": "Disseminated pyrite ore",
+   "ZNSSKMA": "Sphalerite pyrite ore",
+   "TLK": "Talc schist",
+   "QUATZI": "Quartzite",
+   "ZNSMA": "Sphalerite ore",
+   "ZNSPRMA": "Disseminated sphalerite ore",
+   "GRAN": "Granite",
+   "SKFEKMA": "Pyrite pyrrhotite ore",
+   "": "Mafic",
+   "GABRO": "Gabbro",
+   "ATFK": "Anthophyliite rock"
+  },
+  "holes": [
+   {
+    "name": "MPYS-107",
+    "lat": 63.65438907,
+    "lon": 26.04560353,
+    "elevation_m": 167.4521,
+    "n_intervals": 127,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "MPYS-112",
+    "lat": 63.66395403,
+    "lon": 26.03941266,
+    "elevation_m": 158.4524,
+    "n_intervals": 67,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "MPYS-113",
+    "lat": 63.67009649,
+    "lon": 26.05911877,
+    "elevation_m": 154.9519,
+    "n_intervals": 91,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "MPYS-114",
+    "lat": 63.67760457,
+    "lon": 26.0534751,
+    "elevation_m": 154.9523,
+    "n_intervals": 96,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "MPYS-115",
+    "lat": 63.66712493,
+    "lon": 26.04249328,
+    "elevation_m": 148.9524,
+    "n_intervals": 76,
+    "dominant_code": "EVULK",
+    "dominant_lith": "Mafic volcanic rock"
+   },
+   {
+    "name": "MPYS-117",
+    "lat": 63.65738222,
+    "lon": 26.01601127,
+    "elevation_m": 149.4531,
+    "n_intervals": 53,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "MPYS-119",
+    "lat": 63.67124954,
+    "lon": 26.06257541,
+    "elevation_m": 154.9518,
+    "n_intervals": 78,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "MPYS-20",
+    "lat": 63.6737421,
+    "lon": 26.0609576,
+    "elevation_m": 154.4519,
+    "n_intervals": 43,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "MPYS-29",
+    "lat": 63.67509557,
+    "lon": 26.0607716,
+    "elevation_m": 154.4519,
+    "n_intervals": 37,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "MPYS-90",
+    "lat": 63.67241049,
+    "lon": 26.05902177,
+    "elevation_m": 155.4519,
+    "n_intervals": 34,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYO-17",
+    "lat": 63.65873303,
+    "lon": 26.04840306,
+    "elevation_m": 168.512,
+    "n_intervals": 57,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYO-38",
+    "lat": 63.65827738,
+    "lon": 26.04842416,
+    "elevation_m": 169.442,
+    "n_intervals": 92,
+    "dominant_code": "SERKVT",
+    "dominant_lith": "Sericite quartzite"
+   },
+   {
+    "name": "PYO-39",
+    "lat": 63.66030929,
+    "lon": 26.05180837,
+    "elevation_m": 164.452,
+    "n_intervals": 88,
+    "dominant_code": "KGN",
+    "dominant_lith": "Mica gneiss"
+   },
+   {
+    "name": "PYO-40",
+    "lat": 63.65953594,
+    "lon": 26.04989629,
+    "elevation_m": 167.042,
+    "n_intervals": 91,
+    "dominant_code": "KRDGN",
+    "dominant_lith": "Cordierite gneiss"
+   },
+   {
+    "name": "PYO-43",
+    "lat": 63.65939519,
+    "lon": 26.05189035,
+    "elevation_m": 166.7219,
+    "n_intervals": 96,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYO-47",
+    "lat": 63.65813665,
+    "lon": 26.05041812,
+    "elevation_m": 168.002,
+    "n_intervals": 112,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYO-51",
+    "lat": 63.65737736,
+    "lon": 26.04830684,
+    "elevation_m": 169.112,
+    "n_intervals": 39,
+    "dominant_code": "PG",
+    "dominant_lith": "Pegmatite"
+   },
+   {
+    "name": "PYO-54",
+    "lat": 63.65935296,
+    "lon": 26.05248856,
+    "elevation_m": 167.0419,
+    "n_intervals": 125,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYO-55",
+    "lat": 63.65989447,
+    "lon": 26.05125112,
+    "elevation_m": 166.322,
+    "n_intervals": 78,
+    "dominant_code": "KGN",
+    "dominant_lith": "Mica gneiss"
+   },
+   {
+    "name": "PYO-84",
+    "lat": 63.65900093,
+    "lon": 26.05747357,
+    "elevation_m": 167.4518,
+    "n_intervals": 200,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-106",
+    "lat": 63.66586426,
+    "lon": 26.05031916,
+    "elevation_m": 167.4521,
+    "n_intervals": 62,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-108",
+    "lat": 63.6564621,
+    "lon": 26.06126688,
+    "elevation_m": 167.4516,
+    "n_intervals": 72,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-109",
+    "lat": 63.66814844,
+    "lon": 26.04395334,
+    "elevation_m": 148.9524,
+    "n_intervals": 80,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-118",
+    "lat": 63.65106386,
+    "lon": 26.05667809,
+    "elevation_m": 156.4517,
+    "n_intervals": 98,
+    "dominant_code": "EVULK",
+    "dominant_lith": "Mafic volcanic rock"
+   },
+   {
+    "name": "PYS-120",
+    "lat": 63.66380428,
+    "lon": 26.04089264,
+    "elevation_m": 160.4524,
+    "n_intervals": 84,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-124",
+    "lat": 63.67728602,
+    "lon": 26.06221714,
+    "elevation_m": 160.4519,
+    "n_intervals": 115,
+    "dominant_code": "EVULK",
+    "dominant_lith": "Mafic volcanic rock"
+   },
+   {
+    "name": "PYS-125",
+    "lat": 63.66290919,
+    "lon": 26.06643759,
+    "elevation_m": 160.4515,
+    "n_intervals": 211,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-127",
+    "lat": 63.66758303,
+    "lon": 26.06469679,
+    "elevation_m": 160.4517,
+    "n_intervals": 150,
+    "dominant_code": "TON",
+    "dominant_lith": "Tonalite"
+   },
+   {
+    "name": "PYS-128",
+    "lat": 63.65685891,
+    "lon": 26.07223752,
+    "elevation_m": 153.4513,
+    "n_intervals": 25,
+    "dominant_code": "EVULK",
+    "dominant_lith": "Mafic volcanic rock"
+   },
+   {
+    "name": "PYS-129",
+    "lat": 63.66125679,
+    "lon": 26.07251771,
+    "elevation_m": 160.4513,
+    "n_intervals": 159,
+    "dominant_code": "EVULK",
+    "dominant_lith": "Mafic volcanic rock"
+   },
+   {
+    "name": "PYS-129B",
+    "lat": 63.66125679,
+    "lon": 26.07251771,
+    "elevation_m": 160.4513,
+    "n_intervals": 260,
+    "dominant_code": "EVULK",
+    "dominant_lith": "Mafic volcanic rock"
+   },
+   {
+    "name": "PYS-130",
+    "lat": 63.67079002,
+    "lon": 26.06228763,
+    "elevation_m": 160.4518,
+    "n_intervals": 91,
+    "dominant_code": "EVULK",
+    "dominant_lith": "Mafic volcanic rock"
+   },
+   {
+    "name": "PYS-131",
+    "lat": 63.66147675,
+    "lon": 26.05667834,
+    "elevation_m": 160.4518,
+    "n_intervals": 126,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-131B",
+    "lat": 63.66147675,
+    "lon": 26.05667834,
+    "elevation_m": 160.4518,
+    "n_intervals": 139,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-132",
+    "lat": 63.64441763,
+    "lon": 26.05468164,
+    "elevation_m": 160.4516,
+    "n_intervals": 52,
+    "dominant_code": "SERKVT",
+    "dominant_lith": "Sericite quartzite"
+   },
+   {
+    "name": "PYS-133",
+    "lat": 63.65714674,
+    "lon": 26.07234917,
+    "elevation_m": 160.4513,
+    "n_intervals": 163,
+    "dominant_code": "EVULK",
+    "dominant_lith": "Mafic volcanic rock"
+   },
+   {
+    "name": "PYS-134",
+    "lat": 63.65082153,
+    "lon": 26.05987854,
+    "elevation_m": 160.4516,
+    "n_intervals": 185,
+    "dominant_code": "EVULK",
+    "dominant_lith": "Mafic volcanic rock"
+   },
+   {
+    "name": "PYS-135",
+    "lat": 63.6634984,
+    "lon": 26.07092988,
+    "elevation_m": 160.4514,
+    "n_intervals": 285,
+    "dominant_code": "EJ",
+    "dominant_lith": "Mafic dike"
+   },
+   {
+    "name": "PYS-138",
+    "lat": 63.65063737,
+    "lon": 26.05368737,
+    "elevation_m": 160.4518,
+    "n_intervals": 168,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-140",
+    "lat": 63.66133298,
+    "lon": 26.07613206,
+    "elevation_m": 160.6512,
+    "n_intervals": 143,
+    "dominant_code": "EJ",
+    "dominant_lith": "Mafic dike"
+   },
+   {
+    "name": "PYS-140B",
+    "lat": 63.66133298,
+    "lon": 26.07613206,
+    "elevation_m": 160.4512,
+    "n_intervals": 213,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-141",
+    "lat": 63.66347887,
+    "lon": 26.08312664,
+    "elevation_m": 163.951,
+    "n_intervals": 145,
+    "dominant_code": "EJ",
+    "dominant_lith": "Mafic dike"
+   },
+   {
+    "name": "PYS-142",
+    "lat": 63.67212513,
+    "lon": 26.06371063,
+    "elevation_m": 166.4418,
+    "n_intervals": 240,
+    "dominant_code": "EJ",
+    "dominant_lith": "Mafic dike"
+   },
+   {
+    "name": "PYS-143",
+    "lat": 63.65995756,
+    "lon": 26.07835563,
+    "elevation_m": 160.4511,
+    "n_intervals": 224,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-144",
+    "lat": 63.67219409,
+    "lon": 26.07405939,
+    "elevation_m": 160.4514,
+    "n_intervals": 246,
+    "dominant_code": "GRDR",
+    "dominant_lith": "Granodiorite"
+   },
+   {
+    "name": "PYS-145",
+    "lat": 63.66759375,
+    "lon": 26.06467567,
+    "elevation_m": 160.4517,
+    "n_intervals": 268,
+    "dominant_code": "PG",
+    "dominant_lith": "Pegmatite"
+   },
+   {
+    "name": "PYS-147",
+    "lat": 63.65142189,
+    "lon": 26.05815714,
+    "elevation_m": 158.4456,
+    "n_intervals": 80,
+    "dominant_code": "EVULK",
+    "dominant_lith": "Mafic volcanic rock"
+   },
+   {
+    "name": "PYS-148",
+    "lat": 63.65038765,
+    "lon": 26.06236331,
+    "elevation_m": 158.5715,
+    "n_intervals": 51,
+    "dominant_code": "EVULK",
+    "dominant_lith": "Mafic volcanic rock"
+   },
+   {
+    "name": "PYS-149B",
+    "lat": 63.66929329,
+    "lon": 26.06665984,
+    "elevation_m": 160.4516,
+    "n_intervals": 162,
+    "dominant_code": "EJ",
+    "dominant_lith": "Mafic dike"
+   },
+   {
+    "name": "PYS-150",
+    "lat": 63.64358984,
+    "lon": 26.07638419,
+    "elevation_m": 160.451,
+    "n_intervals": 108,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-151",
+    "lat": 63.64963526,
+    "lon": 26.06369255,
+    "elevation_m": 160.4514,
+    "n_intervals": 98,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-152",
+    "lat": 63.66223425,
+    "lon": 26.06762276,
+    "elevation_m": 160.4515,
+    "n_intervals": 295,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-153",
+    "lat": 63.66450802,
+    "lon": 26.0661305,
+    "elevation_m": 163.9916,
+    "n_intervals": 172,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-154",
+    "lat": 63.65710019,
+    "lon": 26.0720882,
+    "elevation_m": 160.4513,
+    "n_intervals": 521,
+    "dominant_code": "EJ",
+    "dominant_lith": "Mafic dike"
+   },
+   {
+    "name": "PYS-155",
+    "lat": 63.66364981,
+    "lon": 26.06660304,
+    "elevation_m": 160.4515,
+    "n_intervals": 209,
+    "dominant_code": "EJ",
+    "dominant_lith": "Mafic dike"
+   },
+   {
+    "name": "PYS-156",
+    "lat": 63.66003899,
+    "lon": 26.06318793,
+    "elevation_m": 162.4446,
+    "n_intervals": 281,
+    "dominant_code": "EJ",
+    "dominant_lith": "Mafic dike"
+   },
+   {
+    "name": "PYS-157",
+    "lat": 63.66280453,
+    "lon": 26.05489946,
+    "elevation_m": 164.9519,
+    "n_intervals": 153,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-158",
+    "lat": 63.65633152,
+    "lon": 26.05872699,
+    "elevation_m": 160.4517,
+    "n_intervals": 272,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-159",
+    "lat": 63.65949926,
+    "lon": 26.07265597,
+    "elevation_m": 160.4513,
+    "n_intervals": 274,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-160",
+    "lat": 63.64976752,
+    "lon": 26.0702486,
+    "elevation_m": 160.4512,
+    "n_intervals": 63,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-17",
+    "lat": 63.67465714,
+    "lon": 26.06096807,
+    "elevation_m": 154.4519,
+    "n_intervals": 27,
+    "dominant_code": "KRDGN",
+    "dominant_lith": "Cordierite gneiss"
+   },
+   {
+    "name": "PYS-18",
+    "lat": 63.6747449,
+    "lon": 26.06205582,
+    "elevation_m": 154.4519,
+    "n_intervals": 24,
+    "dominant_code": "KRDGN",
+    "dominant_lith": "Cordierite gneiss"
+   },
+   {
+    "name": "PYS-19",
+    "lat": 63.67955538,
+    "lon": 26.05680473,
+    "elevation_m": 152.4522,
+    "n_intervals": 31,
+    "dominant_code": "KGN",
+    "dominant_lith": "Mica gneiss"
+   },
+   {
+    "name": "PYS-21",
+    "lat": 63.67373285,
+    "lon": 26.06091748,
+    "elevation_m": 154.4519,
+    "n_intervals": 24,
+    "dominant_code": "SERKVT",
+    "dominant_lith": "Sericite quartzite"
+   },
+   {
+    "name": "PYS-22",
+    "lat": 63.67823135,
+    "lon": 26.05737423,
+    "elevation_m": 152.4521,
+    "n_intervals": 19,
+    "dominant_code": "AMFI",
+    "dominant_lith": "Amphibolite"
+   },
+   {
+    "name": "PYS-23",
+    "lat": 63.67509557,
+    "lon": 26.0607716,
+    "elevation_m": 154.4519,
+    "n_intervals": 24,
+    "dominant_code": "KRDGN",
+    "dominant_lith": "Cordierite gneiss"
+   },
+   {
+    "name": "PYS-25",
+    "lat": 63.67509557,
+    "lon": 26.0607716,
+    "elevation_m": 154.4519,
+    "n_intervals": 25,
+    "dominant_code": "SERKVT",
+    "dominant_lith": "Sericite quartzite"
+   },
+   {
+    "name": "PYS-26",
+    "lat": 63.67409308,
+    "lon": 26.0597742,
+    "elevation_m": 154.452,
+    "n_intervals": 25,
+    "dominant_code": "KGN",
+    "dominant_lith": "Mica gneiss"
+   },
+   {
+    "name": "PYS-27",
+    "lat": 63.67509557,
+    "lon": 26.0607716,
+    "elevation_m": 154.4519,
+    "n_intervals": 17,
+    "dominant_code": "SERKVT",
+    "dominant_lith": "Sericite quartzite"
+   },
+   {
+    "name": "PYS-28",
+    "lat": 63.67191275,
+    "lon": 26.05289717,
+    "elevation_m": 164.4521,
+    "n_intervals": 36,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-29",
+    "lat": 63.67509544,
+    "lon": 26.06077148,
+    "elevation_m": 165.4519,
+    "n_intervals": 17,
+    "dominant_code": "KGN",
+    "dominant_lith": "Mica gneiss"
+   },
+   {
+    "name": "PYS-30",
+    "lat": 63.6691462,
+    "lon": 26.06335189,
+    "elevation_m": 154.4517,
+    "n_intervals": 4,
+    "dominant_code": "GNGR",
+    "dominant_lith": "Gneissic Granite"
+   },
+   {
+    "name": "PYS-31",
+    "lat": 63.66371227,
+    "lon": 26.05507024,
+    "elevation_m": 158.4519,
+    "n_intervals": 123,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-32",
+    "lat": 63.67429705,
+    "lon": 26.0621517,
+    "elevation_m": 154.4519,
+    "n_intervals": 45,
+    "dominant_code": "GNGR",
+    "dominant_lith": "Gneissic Granite"
+   },
+   {
+    "name": "PYS-43",
+    "lat": 63.65829636,
+    "lon": 26.06744325,
+    "elevation_m": 167.4514,
+    "n_intervals": 60,
+    "dominant_code": "KRDATFK",
+    "dominant_lith": "Cordierite-anthophyllite rock"
+   },
+   {
+    "name": "PYS-44",
+    "lat": 63.65222976,
+    "lon": 26.06948136,
+    "elevation_m": 167.4513,
+    "n_intervals": 65,
+    "dominant_code": "SERKVT",
+    "dominant_lith": "Sericite quartzite"
+   },
+   {
+    "name": "PYS-47",
+    "lat": 63.6506168,
+    "lon": 26.07327752,
+    "elevation_m": 160.4511,
+    "n_intervals": 54,
+    "dominant_code": "SERKVT",
+    "dominant_lith": "Sericite quartzite"
+   },
+   {
+    "name": "PYS-55",
+    "lat": 63.66139745,
+    "lon": 26.0556937,
+    "elevation_m": 157.8519,
+    "n_intervals": 65,
+    "dominant_code": "SERKVT",
+    "dominant_lith": "Sericite quartzite"
+   },
+   {
+    "name": "PYS-56",
+    "lat": 63.66114533,
+    "lon": 26.05926322,
+    "elevation_m": 158.4517,
+    "n_intervals": 88,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-62",
+    "lat": 63.66364186,
+    "lon": 26.05606741,
+    "elevation_m": 158.4519,
+    "n_intervals": 48,
+    "dominant_code": "SERKVT",
+    "dominant_lith": "Sericite quartzite"
+   },
+   {
+    "name": "PYS-63",
+    "lat": 63.66350102,
+    "lon": 26.05806171,
+    "elevation_m": 158.4518,
+    "n_intervals": 62,
+    "dominant_code": "SERKVT",
+    "dominant_lith": "Sericite quartzite"
+   },
+   {
+    "name": "PYS-64",
+    "lat": 63.66336016,
+    "lon": 26.06005601,
+    "elevation_m": 158.4517,
+    "n_intervals": 152,
+    "dominant_code": "SERKVT",
+    "dominant_lith": "Sericite quartzite"
+   },
+   {
+    "name": "PYS-71",
+    "lat": 63.665132,
+    "lon": 26.06069032,
+    "elevation_m": 160.4518,
+    "n_intervals": 84,
+    "dominant_code": "KGN",
+    "dominant_lith": "Mica gneiss"
+   },
+   {
+    "name": "PYS-72",
+    "lat": 63.66499111,
+    "lon": 26.0626847,
+    "elevation_m": 160.4517,
+    "n_intervals": 124,
+    "dominant_code": "KRDGN",
+    "dominant_lith": "Cordierite gneiss"
+   },
+   {
+    "name": "PYS-73",
+    "lat": 63.66527288,
+    "lon": 26.05869591,
+    "elevation_m": 160.4518,
+    "n_intervals": 81,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-74",
+    "lat": 63.67206925,
+    "lon": 26.0548515,
+    "elevation_m": 156.4521,
+    "n_intervals": 103,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-75",
+    "lat": 63.66541373,
+    "lon": 26.05670147,
+    "elevation_m": 160.4519,
+    "n_intervals": 50,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-76",
+    "lat": 63.66321926,
+    "lon": 26.06205027,
+    "elevation_m": 160.4517,
+    "n_intervals": 165,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-77",
+    "lat": 63.67224388,
+    "lon": 26.05686585,
+    "elevation_m": 156.452,
+    "n_intervals": 119,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-90",
+    "lat": 63.67241049,
+    "lon": 26.05902197,
+    "elevation_m": 165.4519,
+    "n_intervals": 69,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-92",
+    "lat": 63.65835275,
+    "lon": 26.0666457,
+    "elevation_m": 167.4515,
+    "n_intervals": 96,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-94",
+    "lat": 63.66079307,
+    "lon": 26.06424849,
+    "elevation_m": 155.4516,
+    "n_intervals": 134,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYS-95",
+    "lat": 63.67384192,
+    "lon": 26.06253054,
+    "elevation_m": 155.4518,
+    "n_intervals": 49,
+    "dominant_code": "SERL",
+    "dominant_lith": "Sericite schist"
+   },
+   {
+    "name": "PYS-96",
+    "lat": 63.67214128,
+    "lon": 26.06313184,
+    "elevation_m": 154.9518,
+    "n_intervals": 75,
+    "dominant_code": "GNGR",
+    "dominant_lith": "Gneissic Granite"
+   },
+   {
+    "name": "PYS-97",
+    "lat": 63.67256033,
+    "lon": 26.06136053,
+    "elevation_m": 154.4519,
+    "n_intervals": 61,
+    "dominant_code": "PORFYYRIJUONET",
+    "dominant_lith": "Porphyry veins"
+   },
+   {
+    "name": "PYSLI-35",
+    "lat": 63.67427683,
+    "lon": 26.06730429,
+    "elevation_m": 154.9517,
+    "n_intervals": 44,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYSLI-36",
+    "lat": 63.67424794,
+    "lon": 26.06150696,
+    "elevation_m": 154.9519,
+    "n_intervals": 37,
+    "dominant_code": "GRDR",
+    "dominant_lith": "Granodiorite"
+   },
+   {
+    "name": "PYSLI-38",
+    "lat": 63.66846814,
+    "lon": 26.04345781,
+    "elevation_m": 158.1524,
+    "n_intervals": 18,
+    "dominant_code": "HVULK",
+    "dominant_lith": "Felsic/Acid volcanic rock"
+   },
+   {
+    "name": "PYSLI-39",
+    "lat": 63.67335233,
+    "lon": 26.06173826,
+    "elevation_m": 154.9519,
+    "n_intervals": 29,
+    "dominant_code": "KRDGN",
+    "dominant_lith": "Cordierite gneiss"
+   }
+  ],
+  "source": "GDF_PYHASALMI_drillhole_lithology.mat",
+  "quality": "OK_MEASURED",
+  "note": "99 collars at surface elev~150m; intervals are downhole lengths, trajectories need Well Path (not yet downloaded)"
+ },
+ "blast_targets": {
+  "n": 260,
+  "blasts": [
+   {
+    "target": "14D6-7",
+    "lat": 63.65598801,
+    "lon": 26.04133617,
+    "elevation_m": -1102.0478,
+    "datenum": 734412.7916666666,
+    "date": "2010-10-01T18:59:59"
+   },
+   {
+    "target": "7A3P",
+    "lat": 63.65458927,
+    "lon": 26.03929962,
+    "elevation_m": -1189.5477,
+    "datenum": 734415.7916666666,
+    "date": "2010-10-04T18:59:59"
+   },
+   {
+    "target": "10E10-11",
+    "lat": 63.65610846,
+    "lon": 26.0394452,
+    "elevation_m": -1002.0477,
+    "datenum": 734416.7916666666,
+    "date": "2010-10-05T18:59:59"
+   },
+   {
+    "target": "15D4-5",
+    "lat": 63.6560348,
+    "lon": 26.04168396,
+    "elevation_m": -1152.0478,
+    "datenum": 734416.7916666666,
+    "date": "2010-10-05T18:59:59"
+   },
+   {
+    "target": "7E 1-2",
+    "lat": 63.65596546,
+    "lon": 26.03838252,
+    "elevation_m": -1252.0477,
+    "datenum": 734416.7916666666,
+    "date": "2010-10-05T18:59:59"
+   },
+   {
+    "target": "7C5-6",
+    "lat": 63.65527736,
+    "lon": 26.03884107,
+    "elevation_m": -1127.0477,
+    "datenum": 734418.7916666666,
+    "date": "2010-10-07T18:59:59"
+   },
+   {
+    "target": "10E10-11",
+    "lat": 63.65610846,
+    "lon": 26.0394452,
+    "elevation_m": -1002.0477,
+    "datenum": 734418.7916666666,
+    "date": "2010-10-07T18:59:59"
+   },
+   {
+    "target": "14D6-7",
+    "lat": 63.65598801,
+    "lon": 26.04133617,
+    "elevation_m": -1002.0478,
+    "datenum": 734418.7916666666,
+    "date": "2010-10-07T18:59:59"
+   },
+   {
+    "target": "7E1-2",
+    "lat": 63.65596546,
+    "lon": 26.03838252,
+    "elevation_m": -1227.0477,
+    "datenum": 734419.7916666666,
+    "date": "2010-10-08T18:59:59"
+   },
+   {
+    "target": "10E10-11",
+    "lat": 63.65610846,
+    "lon": 26.0394452,
+    "elevation_m": -1002.0477,
+    "datenum": 734422.7916666666,
+    "date": "2010-10-11T18:59:59"
+   },
+   {
+    "target": "9E2-3",
+    "lat": 63.65605646,
+    "lon": 26.03905876,
+    "elevation_m": -1002.0477,
+    "datenum": 734422.7916666666,
+    "date": "2010-10-11T18:59:59"
+   },
+   {
+    "target": "9E2-3",
+    "lat": 63.65605646,
+    "lon": 26.03905876,
+    "elevation_m": -1202.0477,
+    "datenum": 734423.7916666666,
+    "date": "2010-10-12T18:59:59"
+   },
+   {
+    "target": "9E2-3",
+    "lat": 63.65605646,
+    "lon": 26.03905876,
+    "elevation_m": -1202.0477,
+    "datenum": 734424.7916666666,
+    "date": "2010-10-13T18:59:59"
+   },
+   {
+    "target": "11 A2P",
+    "lat": 63.65615526,
+    "lon": 26.039793,
+    "elevation_m": -1214.5477,
+    "datenum": 734424.7916666666,
+    "date": "2010-10-13T18:59:59"
+   },
+   {
+    "target": "9E2-3",
+    "lat": 63.65605646,
+    "lon": 26.03905876,
+    "elevation_m": -1202.0477,
+    "datenum": 734425.7916666666,
+    "date": "2010-10-14T18:59:59"
+   },
+   {
+    "target": "7A3P",
+    "lat": 63.65458927,
+    "lon": 26.03929962,
+    "elevation_m": -1189.5477,
+    "datenum": 734425.7916666666,
+    "date": "2010-10-14T18:59:59"
+   },
+   {
+    "target": "7A3P",
+    "lat": 63.65458927,
+    "lon": 26.03929962,
+    "elevation_m": -1189.5477,
+    "datenum": 734425.7916666666,
+    "date": "2010-10-14T18:59:59"
+   },
+   {
+    "target": "9E2-3",
+    "lat": 63.65605646,
+    "lon": 26.03905876,
+    "elevation_m": -1202.0477,
+    "datenum": 734425.7916666666,
+    "date": "2010-10-14T18:59:59"
+   },
+   {
+    "target": "9E2-3",
+    "lat": 63.65605646,
+    "lon": 26.03905876,
+    "elevation_m": -1202.0477,
+    "datenum": 734426.7916666666,
+    "date": "2010-10-15T18:59:59"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734429.7916666666,
+    "date": "2010-10-18T18:59:59"
+   },
+   {
+    "target": "10E10-11",
+    "lat": 63.65610846,
+    "lon": 26.0394452,
+    "elevation_m": -1002.0477,
+    "datenum": 734429.7916666666,
+    "date": "2010-10-18T18:59:59"
+   },
+   {
+    "target": "9E2-3",
+    "lat": 63.65605646,
+    "lon": 26.03905876,
+    "elevation_m": -1002.0477,
+    "datenum": 734430.7916666666,
+    "date": "2010-10-19T18:59:59"
+   },
+   {
+    "target": "14D6-7",
+    "lat": 63.65598801,
+    "lon": 26.04133617,
+    "elevation_m": -1202.0478,
+    "datenum": 734431.7916666666,
+    "date": "2010-10-20T18:59:59"
+   },
+   {
+    "target": "11 A2P",
+    "lat": 63.65615526,
+    "lon": 26.039793,
+    "elevation_m": -1214.5477,
+    "datenum": 734431.7916666666,
+    "date": "2010-10-20T18:59:59"
+   },
+   {
+    "target": "6 E 4-5",
+    "lat": 63.65592645,
+    "lon": 26.03809267,
+    "elevation_m": -1152.0477,
+    "datenum": 734431.7916666666,
+    "date": "2010-10-20T18:59:59"
+   },
+   {
+    "target": "7A3P",
+    "lat": 63.65458927,
+    "lon": 26.03929962,
+    "elevation_m": -1189.5477,
+    "datenum": 734432.7916666666,
+    "date": "2010-10-21T18:59:59"
+   },
+   {
+    "target": "13A8P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1064.5478,
+    "datenum": 734432.7916666666,
+    "date": "2010-10-21T18:59:59"
+   },
+   {
+    "target": "6 E 4-5",
+    "lat": 63.65592645,
+    "lon": 26.03809267,
+    "elevation_m": -1152.0477,
+    "datenum": 734432.7916666666,
+    "date": "2010-10-21T18:59:59"
+   },
+   {
+    "target": "6 E 4-5",
+    "lat": 63.65592645,
+    "lon": 26.03809267,
+    "elevation_m": -1152.0477,
+    "datenum": 734433.7916666666,
+    "date": "2010-10-22T18:59:59"
+   },
+   {
+    "target": "6 E 4-5",
+    "lat": 63.65592645,
+    "lon": 26.03809267,
+    "elevation_m": -1152.0477,
+    "datenum": 734436.7916666666,
+    "date": "2010-10-25T18:59:59"
+   },
+   {
+    "target": "9E2-3",
+    "lat": 63.65605646,
+    "lon": 26.03905876,
+    "elevation_m": -1202.0477,
+    "datenum": 734436.7916666666,
+    "date": "2010-10-25T18:59:59"
+   },
+   {
+    "target": "9E2-3",
+    "lat": 63.65605646,
+    "lon": 26.03905876,
+    "elevation_m": -1202.0477,
+    "datenum": 734436.7916666666,
+    "date": "2010-10-25T18:59:59"
+   },
+   {
+    "target": "6 E 4-5",
+    "lat": 63.65592645,
+    "lon": 26.03809267,
+    "elevation_m": -1152.0477,
+    "datenum": 734436.7916666666,
+    "date": "2010-10-25T18:59:59"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734437.7916666666,
+    "date": "2010-10-26T18:59:59"
+   },
+   {
+    "target": "6 E 4-5",
+    "lat": 63.65592645,
+    "lon": 26.03809267,
+    "elevation_m": -1152.0477,
+    "datenum": 734437.7916666666,
+    "date": "2010-10-26T18:59:59"
+   },
+   {
+    "target": "15A9P",
+    "lat": 63.65500265,
+    "lon": 26.04237169,
+    "elevation_m": -1039.5478,
+    "datenum": 734438.7916666666,
+    "date": "2010-10-27T18:59:59"
+   },
+   {
+    "target": "19A11P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -989.5479,
+    "datenum": 734438.7916666666,
+    "date": "2010-10-27T18:59:59"
+   },
+   {
+    "target": "6E4-5",
+    "lat": 63.65592645,
+    "lon": 26.03809267,
+    "elevation_m": -1152.0477,
+    "datenum": 734439.7916666666,
+    "date": "2010-10-28T18:59:59"
+   },
+   {
+    "target": "9E2-3",
+    "lat": 63.65605646,
+    "lon": 26.03905876,
+    "elevation_m": -1202.0477,
+    "datenum": 734439.7916666666,
+    "date": "2010-10-28T18:59:59"
+   },
+   {
+    "target": "7A3P",
+    "lat": 63.65458927,
+    "lon": 26.03929962,
+    "elevation_m": -1189.5477,
+    "datenum": 734440.7916666666,
+    "date": "2010-10-29T18:59:59"
+   },
+   {
+    "target": "10E10-11",
+    "lat": 63.65610846,
+    "lon": 26.0394452,
+    "elevation_m": -1002.0477,
+    "datenum": 734443.7916666666,
+    "date": "2010-11-01T18:59:59"
+   },
+   {
+    "target": "6 E 4-5",
+    "lat": 63.65592645,
+    "lon": 26.03809267,
+    "elevation_m": -1152.0477,
+    "datenum": 734443.8333333334,
+    "date": "2010-11-01T20:00:00"
+   },
+   {
+    "target": "13A8P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1064.5478,
+    "datenum": 734444.8333333334,
+    "date": "2010-11-02T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734444.8333333334,
+    "date": "2010-11-02T20:00:00"
+   },
+   {
+    "target": "9E2-3",
+    "lat": 63.65605646,
+    "lon": 26.03905876,
+    "elevation_m": -1202.0477,
+    "datenum": 734444.8333333334,
+    "date": "2010-11-02T20:00:00"
+   },
+   {
+    "target": "7A3P",
+    "lat": 63.65458927,
+    "lon": 26.03929962,
+    "elevation_m": -1189.5477,
+    "datenum": 734444.8333333334,
+    "date": "2010-11-02T20:00:00"
+   },
+   {
+    "target": "19A10P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -1014.5479,
+    "datenum": 734445.8333333334,
+    "date": "2010-11-03T20:00:00"
+   },
+   {
+    "target": "15A9P",
+    "lat": 63.65500265,
+    "lon": 26.04237169,
+    "elevation_m": -1039.5478,
+    "datenum": 734446.8333333334,
+    "date": "2010-11-04T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734447.8333333334,
+    "date": "2010-11-05T20:00:00"
+   },
+   {
+    "target": "6 E 4-5",
+    "lat": 63.65592645,
+    "lon": 26.03809267,
+    "elevation_m": -1152.0477,
+    "datenum": 734447.8333333334,
+    "date": "2010-11-05T20:00:00"
+   },
+   {
+    "target": "14D6-7",
+    "lat": 63.65598801,
+    "lon": 26.04133617,
+    "elevation_m": -1102.0478,
+    "datenum": 734447.8333333334,
+    "date": "2010-11-05T20:00:00"
+   },
+   {
+    "target": "10E10-11",
+    "lat": 63.65610846,
+    "lon": 26.0394452,
+    "elevation_m": -1002.0477,
+    "datenum": 734450.8333333334,
+    "date": "2010-11-08T20:00:00"
+   },
+   {
+    "target": "7A3P",
+    "lat": 63.65458927,
+    "lon": 26.03929962,
+    "elevation_m": -1189.5477,
+    "datenum": 734450.8333333334,
+    "date": "2010-11-08T20:00:00"
+   },
+   {
+    "target": "10E10-11",
+    "lat": 63.65610846,
+    "lon": 26.0394452,
+    "elevation_m": -1002.0477,
+    "datenum": 734451.8333333334,
+    "date": "2010-11-09T20:00:00"
+   },
+   {
+    "target": "19A11P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -989.5479,
+    "datenum": 734451.8333333334,
+    "date": "2010-11-09T20:00:00"
+   },
+   {
+    "target": "17A11P",
+    "lat": 63.65511443,
+    "lon": 26.0432025,
+    "elevation_m": -989.5478,
+    "datenum": 734453.8333333334,
+    "date": "2010-11-11T20:00:00"
+   },
+   {
+    "target": "9E2-3",
+    "lat": 63.65605646,
+    "lon": 26.03905876,
+    "elevation_m": -1202.0477,
+    "datenum": 734453.8333333334,
+    "date": "2010-11-11T20:00:00"
+   },
+   {
+    "target": "7A3P",
+    "lat": 63.65458927,
+    "lon": 26.03929962,
+    "elevation_m": -1189.5477,
+    "datenum": 734453.8333333334,
+    "date": "2010-11-11T20:00:00"
+   },
+   {
+    "target": "15A9P",
+    "lat": 63.65500265,
+    "lon": 26.04237169,
+    "elevation_m": -1039.5478,
+    "datenum": 734454.8333333334,
+    "date": "2010-11-12T20:00:00"
+   },
+   {
+    "target": "6E4-5",
+    "lat": 63.65592645,
+    "lon": 26.03809267,
+    "elevation_m": -1152.0477,
+    "datenum": 734454.8333333334,
+    "date": "2010-11-12T20:00:00"
+   },
+   {
+    "target": "6 E 4-5",
+    "lat": 63.65592645,
+    "lon": 26.03809267,
+    "elevation_m": -1152.0477,
+    "datenum": 734454.8333333334,
+    "date": "2010-11-12T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734457.8333333334,
+    "date": "2010-11-15T20:00:00"
+   },
+   {
+    "target": "13B5-6",
+    "lat": 63.65523491,
+    "lon": 26.04131162,
+    "elevation_m": -1127.0478,
+    "datenum": 734457.8333333334,
+    "date": "2010-11-15T20:00:00"
+   },
+   {
+    "target": "3C3-4",
+    "lat": 63.65509535,
+    "lon": 26.03748858,
+    "elevation_m": -1177.0477,
+    "datenum": 734457.8333333334,
+    "date": "2010-11-15T20:00:00"
+   },
+   {
+    "target": "7A8P",
+    "lat": 63.65458927,
+    "lon": 26.03929962,
+    "elevation_m": -1064.5477,
+    "datenum": 734457.8333333334,
+    "date": "2010-11-15T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734458.8333333334,
+    "date": "2010-11-16T20:00:00"
+   },
+   {
+    "target": "19A10P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -1014.5479,
+    "datenum": 734458.8333333334,
+    "date": "2010-11-16T20:00:00"
+   },
+   {
+    "target": "6 E 4-5",
+    "lat": 63.65592645,
+    "lon": 26.03809267,
+    "elevation_m": -1152.0477,
+    "datenum": 734458.8333333334,
+    "date": "2010-11-16T20:00:00"
+   },
+   {
+    "target": "3C3-4",
+    "lat": 63.65509535,
+    "lon": 26.03748858,
+    "elevation_m": -1177.0477,
+    "datenum": 734458.8333333334,
+    "date": "2010-11-16T20:00:00"
+   },
+   {
+    "target": "7A3P",
+    "lat": 63.65458927,
+    "lon": 26.03929962,
+    "elevation_m": -1189.5477,
+    "datenum": 734459.8333333334,
+    "date": "2010-11-17T20:00:00"
+   },
+   {
+    "target": "3C3-4",
+    "lat": 63.65509535,
+    "lon": 26.03748858,
+    "elevation_m": -1177.0477,
+    "datenum": 734459.8333333334,
+    "date": "2010-11-17T20:00:00"
+   },
+   {
+    "target": "6 E 4-5",
+    "lat": 63.65592645,
+    "lon": 26.03809267,
+    "elevation_m": -1152.0477,
+    "datenum": 734459.8333333334,
+    "date": "2010-11-17T20:00:00"
+   },
+   {
+    "target": "6 E 4-5",
+    "lat": 63.65592645,
+    "lon": 26.03809267,
+    "elevation_m": -1152.0477,
+    "datenum": 734460.8333333334,
+    "date": "2010-11-18T20:00:00"
+   },
+   {
+    "target": "10E10-11",
+    "lat": 63.65610846,
+    "lon": 26.0394452,
+    "elevation_m": -1002.0477,
+    "datenum": 734460.8333333334,
+    "date": "2010-11-18T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734461.8333333334,
+    "date": "2010-11-19T20:00:00"
+   },
+   {
+    "target": "16B10P",
+    "lat": 63.65541169,
+    "lon": 26.04262549,
+    "elevation_m": -1014.5478,
+    "datenum": 734461.8333333334,
+    "date": "2010-11-19T20:00:00"
+   },
+   {
+    "target": "3C3-4",
+    "lat": 63.65509535,
+    "lon": 26.03748858,
+    "elevation_m": -1177.0477,
+    "datenum": 734464.8333333334,
+    "date": "2010-11-22T20:00:00"
+   },
+   {
+    "target": "6 E 4-5",
+    "lat": 63.65592645,
+    "lon": 26.03809267,
+    "elevation_m": -1152.0477,
+    "datenum": 734468.8333333334,
+    "date": "2010-11-26T20:00:00"
+   },
+   {
+    "target": "3C3-4",
+    "lat": 63.65509535,
+    "lon": 26.03748858,
+    "elevation_m": -1177.0477,
+    "datenum": 734468.8333333334,
+    "date": "2010-11-26T20:00:00"
+   },
+   {
+    "target": "12B7-8",
+    "lat": 63.65518812,
+    "lon": 26.04096384,
+    "elevation_m": -1077.0478,
+    "datenum": 734471.8333333334,
+    "date": "2010-11-29T20:00:00"
+   },
+   {
+    "target": "16B10P",
+    "lat": 63.65541169,
+    "lon": 26.04262549,
+    "elevation_m": -1014.5478,
+    "datenum": 734471.8333333334,
+    "date": "2010-11-29T20:00:00"
+   },
+   {
+    "target": "6E4-5",
+    "lat": 63.65592645,
+    "lon": 26.03809267,
+    "elevation_m": -1152.0477,
+    "datenum": 734471.8333333334,
+    "date": "2010-11-29T20:00:00"
+   },
+   {
+    "target": "9E2-3",
+    "lat": 63.65605646,
+    "lon": 26.03905876,
+    "elevation_m": -1202.0477,
+    "datenum": 734473.8333333334,
+    "date": "2010-12-01T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734473.8333333334,
+    "date": "2010-12-01T20:00:00"
+   },
+   {
+    "target": "7A3P",
+    "lat": 63.65458927,
+    "lon": 26.03929962,
+    "elevation_m": -1189.5477,
+    "datenum": 734473.8333333334,
+    "date": "2010-12-01T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734475.8333333334,
+    "date": "2010-12-03T20:00:00"
+   },
+   {
+    "target": "7A8P",
+    "lat": 63.65458927,
+    "lon": 26.03929962,
+    "elevation_m": -1064.5477,
+    "datenum": 734475.8333333334,
+    "date": "2010-12-03T20:00:00"
+   },
+   {
+    "target": "3C3-4",
+    "lat": 63.65509535,
+    "lon": 26.03748858,
+    "elevation_m": -1177.0477,
+    "datenum": 734478.8333333334,
+    "date": "2010-12-06T20:00:00"
+   },
+   {
+    "target": "19A11P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -989.5479,
+    "datenum": 734479.8333333334,
+    "date": "2010-12-07T20:00:00"
+   },
+   {
+    "target": "12B7-8",
+    "lat": 63.65518812,
+    "lon": 26.04096384,
+    "elevation_m": -1077.0478,
+    "datenum": 734479.8333333334,
+    "date": "2010-12-07T20:00:00"
+   },
+   {
+    "target": "9E2-3",
+    "lat": 63.65605646,
+    "lon": 26.03905876,
+    "elevation_m": -1202.0477,
+    "datenum": 734479.8333333334,
+    "date": "2010-12-07T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734480.8333333334,
+    "date": "2010-12-08T20:00:00"
+   },
+   {
+    "target": "19A10P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -1014.5479,
+    "datenum": 734480.8333333334,
+    "date": "2010-12-08T20:00:00"
+   },
+   {
+    "target": "7A3P",
+    "lat": 63.65458927,
+    "lon": 26.03929962,
+    "elevation_m": -1189.5477,
+    "datenum": 734480.8333333334,
+    "date": "2010-12-08T20:00:00"
+   },
+   {
+    "target": "3C3-4",
+    "lat": 63.65509535,
+    "lon": 26.03748858,
+    "elevation_m": -1177.0477,
+    "datenum": 734481.8333333334,
+    "date": "2010-12-09T20:00:00"
+   },
+   {
+    "target": "12B7-8",
+    "lat": 63.65518812,
+    "lon": 26.04096384,
+    "elevation_m": -1114.5478,
+    "datenum": 734481.8333333334,
+    "date": "2010-12-09T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1115.5478,
+    "datenum": 734485.8333333334,
+    "date": "2010-12-13T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734485.8333333334,
+    "date": "2010-12-13T20:00:00"
+   },
+   {
+    "target": "3C3-4",
+    "lat": 63.65509535,
+    "lon": 26.03748858,
+    "elevation_m": -1177.0477,
+    "datenum": 734486.8333333334,
+    "date": "2010-12-14T20:00:00"
+   },
+   {
+    "target": "12B7-8",
+    "lat": 63.65518812,
+    "lon": 26.04096384,
+    "elevation_m": -1077.0478,
+    "datenum": 734487.8333333334,
+    "date": "2010-12-15T20:00:00"
+   },
+   {
+    "target": "7A8P",
+    "lat": 63.65458927,
+    "lon": 26.03929962,
+    "elevation_m": -1064.5477,
+    "datenum": 734487.8333333334,
+    "date": "2010-12-15T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734487.8333333334,
+    "date": "2010-12-15T20:00:00"
+   },
+   {
+    "target": "19A10P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -989.5479,
+    "datenum": 734488.8333333334,
+    "date": "2010-12-16T20:00:00"
+   },
+   {
+    "target": "19A11P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -989.5479,
+    "datenum": 734488.8333333334,
+    "date": "2010-12-16T20:00:00"
+   },
+   {
+    "target": "15D4-5",
+    "lat": 63.6560348,
+    "lon": 26.04168396,
+    "elevation_m": -1152.0478,
+    "datenum": 734488.8333333334,
+    "date": "2010-12-16T20:00:00"
+   },
+   {
+    "target": "12B7-8",
+    "lat": 63.65518812,
+    "lon": 26.04096384,
+    "elevation_m": -1077.0478,
+    "datenum": 734489.8333333334,
+    "date": "2010-12-17T20:00:00"
+   },
+   {
+    "target": "5A4P",
+    "lat": 63.65449827,
+    "lon": 26.03862339,
+    "elevation_m": -1164.5477,
+    "datenum": 734489.8333333334,
+    "date": "2010-12-17T20:00:00"
+   },
+   {
+    "target": "13B5-6",
+    "lat": 63.65523491,
+    "lon": 26.04131162,
+    "elevation_m": -1127.0478,
+    "datenum": 734489.8333333334,
+    "date": "2010-12-17T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734489.8333333334,
+    "date": "2010-12-17T20:00:00"
+   },
+   {
+    "target": "3C3-4",
+    "lat": 63.65509535,
+    "lon": 26.03748858,
+    "elevation_m": -1177.0477,
+    "datenum": 734492.8333333334,
+    "date": "2010-12-20T20:00:00"
+   },
+   {
+    "target": "15D4-5",
+    "lat": 63.6560348,
+    "lon": 26.04168396,
+    "elevation_m": -1152.0478,
+    "datenum": 734492.8333333334,
+    "date": "2010-12-20T20:00:00"
+   },
+   {
+    "target": "15D4-5",
+    "lat": 63.6560348,
+    "lon": 26.04168396,
+    "elevation_m": -1152.0478,
+    "datenum": 734492.8333333334,
+    "date": "2010-12-20T20:00:00"
+   },
+   {
+    "target": "3C3-4",
+    "lat": 63.65509535,
+    "lon": 26.03748858,
+    "elevation_m": -1177.0477,
+    "datenum": 734492.8333333334,
+    "date": "2010-12-20T20:00:00"
+   },
+   {
+    "target": "12B7-8",
+    "lat": 63.65518812,
+    "lon": 26.04096384,
+    "elevation_m": -1077.0478,
+    "datenum": 734493.8333333334,
+    "date": "2010-12-21T20:00:00"
+   },
+   {
+    "target": "3C3-4",
+    "lat": 63.65509535,
+    "lon": 26.03748858,
+    "elevation_m": -1177.0477,
+    "datenum": 734493.8333333334,
+    "date": "2010-12-21T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734493.8333333334,
+    "date": "2010-12-21T20:00:00"
+   },
+   {
+    "target": "15D4-5",
+    "lat": 63.6560348,
+    "lon": 26.04168396,
+    "elevation_m": -1152.0478,
+    "datenum": 734494.8333333334,
+    "date": "2010-12-22T20:00:00"
+   },
+   {
+    "target": "15D4-5",
+    "lat": 63.6560348,
+    "lon": 26.04168396,
+    "elevation_m": -1152.0478,
+    "datenum": 734495.8333333334,
+    "date": "2010-12-23T20:00:00"
+   },
+   {
+    "target": "6 E 4-5",
+    "lat": 63.65592645,
+    "lon": 26.03809267,
+    "elevation_m": -1152.0477,
+    "datenum": 734495.8333333334,
+    "date": "2010-12-23T20:00:00"
+   },
+   {
+    "target": "12B7-8",
+    "lat": 63.65518812,
+    "lon": 26.04096384,
+    "elevation_m": -1164.5478,
+    "datenum": 734495.8333333334,
+    "date": "2010-12-23T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734495.8333333334,
+    "date": "2010-12-23T20:00:00"
+   },
+   {
+    "target": "3C3-4",
+    "lat": 63.65509535,
+    "lon": 26.03748858,
+    "elevation_m": -1177.0477,
+    "datenum": 734495.8333333334,
+    "date": "2010-12-23T20:00:00"
+   },
+   {
+    "target": "5A4P",
+    "lat": 63.65449827,
+    "lon": 26.03862339,
+    "elevation_m": -1164.5477,
+    "datenum": 734499.8333333334,
+    "date": "2010-12-27T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734500.8333333334,
+    "date": "2010-12-28T20:00:00"
+   },
+   {
+    "target": "3C3-4",
+    "lat": 63.65509535,
+    "lon": 26.03748858,
+    "elevation_m": -1177.0477,
+    "datenum": 734500.8333333334,
+    "date": "2010-12-28T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734500.8333333334,
+    "date": "2010-12-28T20:00:00"
+   },
+   {
+    "target": "11 A2P",
+    "lat": 63.65477907,
+    "lon": 26.04071006,
+    "elevation_m": -1214.5478,
+    "datenum": 734501.8333333334,
+    "date": "2010-12-29T20:00:00"
+   },
+   {
+    "target": "7A8P",
+    "lat": 63.65458927,
+    "lon": 26.03929962,
+    "elevation_m": -1064.5477,
+    "datenum": 734502.8333333334,
+    "date": "2010-12-30T20:00:00"
+   },
+   {
+    "target": "12B7-8",
+    "lat": 63.65518812,
+    "lon": 26.04096384,
+    "elevation_m": -1077.0478,
+    "datenum": 734502.8333333334,
+    "date": "2010-12-30T20:00:00"
+   },
+   {
+    "target": "15D4-5",
+    "lat": 63.6560348,
+    "lon": 26.04168396,
+    "elevation_m": -1152.0478,
+    "datenum": 734503.8333333334,
+    "date": "2010-12-31T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734503.8333333334,
+    "date": "2010-12-31T20:00:00"
+   },
+   {
+    "target": "13B5-6",
+    "lat": 63.65523491,
+    "lon": 26.04131162,
+    "elevation_m": -1102.0478,
+    "datenum": 734506.8333333334,
+    "date": "2011-01-03T20:00:00"
+   },
+   {
+    "target": "11 A2P",
+    "lat": 63.65477907,
+    "lon": 26.04071006,
+    "elevation_m": -1214.5478,
+    "datenum": 734506.8333333334,
+    "date": "2011-01-03T20:00:00"
+   },
+   {
+    "target": "19A10P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -1014.5479,
+    "datenum": 734507.8333333334,
+    "date": "2011-01-04T20:00:00"
+   },
+   {
+    "target": "18A10P",
+    "lat": 63.65517941,
+    "lon": 26.04368553,
+    "elevation_m": -1014.5479,
+    "datenum": 734507.8333333334,
+    "date": "2011-01-04T20:00:00"
+   },
+   {
+    "target": "18A11P",
+    "lat": 63.65517941,
+    "lon": 26.04368553,
+    "elevation_m": -989.5479,
+    "datenum": 734507.8333333334,
+    "date": "2011-01-04T20:00:00"
+   },
+   {
+    "target": "19A11P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -989.5479,
+    "datenum": 734507.8333333334,
+    "date": "2011-01-04T20:00:00"
+   },
+   {
+    "target": "5A4P",
+    "lat": 63.65449827,
+    "lon": 26.03862339,
+    "elevation_m": -1164.5477,
+    "datenum": 734508.8333333334,
+    "date": "2011-01-05T20:00:00"
+   },
+   {
+    "target": "11 A2P",
+    "lat": 63.65649931,
+    "lon": 26.03956373,
+    "elevation_m": -1214.5477,
+    "datenum": 734508.8333333334,
+    "date": "2011-01-05T20:00:00"
+   },
+   {
+    "target": "7F 2-3",
+    "lat": 63.6563095,
+    "lon": 26.03815321,
+    "elevation_m": -1202.0477,
+    "datenum": 734508.8333333334,
+    "date": "2011-01-05T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734508.8333333334,
+    "date": "2011-01-05T20:00:00"
+   },
+   {
+    "target": "15D4-5",
+    "lat": 63.6560348,
+    "lon": 26.04168396,
+    "elevation_m": -1152.0478,
+    "datenum": 734508.8333333334,
+    "date": "2011-01-05T20:00:00"
+   },
+   {
+    "target": "7F 2-3",
+    "lat": 63.6563095,
+    "lon": 26.03815321,
+    "elevation_m": -1202.0477,
+    "datenum": 734509.8333333334,
+    "date": "2011-01-06T20:00:00"
+   },
+   {
+    "target": "15D4-5",
+    "lat": 63.6560348,
+    "lon": 26.04168396,
+    "elevation_m": -1152.0478,
+    "datenum": 734509.8333333334,
+    "date": "2011-01-06T20:00:00"
+   },
+   {
+    "target": "7F 2-3",
+    "lat": 63.6563095,
+    "lon": 26.03815321,
+    "elevation_m": -1202.0477,
+    "datenum": 734510.8333333334,
+    "date": "2011-01-07T20:00:00"
+   },
+   {
+    "target": "7F 2-3",
+    "lat": 63.6563095,
+    "lon": 26.03815321,
+    "elevation_m": -1202.0477,
+    "datenum": 734510.8333333334,
+    "date": "2011-01-07T20:00:00"
+   },
+   {
+    "target": "12B7-8",
+    "lat": 63.65518812,
+    "lon": 26.04096384,
+    "elevation_m": -1052.0478,
+    "datenum": 734510.8333333334,
+    "date": "2011-01-07T20:00:00"
+   },
+   {
+    "target": "12B7-8",
+    "lat": 63.65518812,
+    "lon": 26.04096384,
+    "elevation_m": -1052.0478,
+    "datenum": 734510.8333333334,
+    "date": "2011-01-07T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734513.8333333334,
+    "date": "2011-01-10T20:00:00"
+   },
+   {
+    "target": "7F 2-3",
+    "lat": 63.6563095,
+    "lon": 26.03815321,
+    "elevation_m": -1202.0477,
+    "datenum": 734513.8333333334,
+    "date": "2011-01-10T20:00:00"
+   },
+   {
+    "target": "15D4-5",
+    "lat": 63.6560348,
+    "lon": 26.04168396,
+    "elevation_m": -1152.0478,
+    "datenum": 734513.8333333334,
+    "date": "2011-01-10T20:00:00"
+   },
+   {
+    "target": "7F 2-3",
+    "lat": 63.6563095,
+    "lon": 26.03815321,
+    "elevation_m": -1202.0477,
+    "datenum": 734514.8333333334,
+    "date": "2011-01-11T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734514.8333333334,
+    "date": "2011-01-11T20:00:00"
+   },
+   {
+    "target": "7F 2-3",
+    "lat": 63.6563095,
+    "lon": 26.03815321,
+    "elevation_m": -1202.0477,
+    "datenum": 734515.8333333334,
+    "date": "2011-01-12T20:00:00"
+   },
+   {
+    "target": "7F2-3",
+    "lat": 63.6563095,
+    "lon": 26.03815321,
+    "elevation_m": -1202.0477,
+    "datenum": 734515.8333333334,
+    "date": "2011-01-12T20:00:00"
+   },
+   {
+    "target": "19A10P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -1014.5479,
+    "datenum": 734516.8333333334,
+    "date": "2011-01-13T20:00:00"
+   },
+   {
+    "target": "18A10P",
+    "lat": 63.65517941,
+    "lon": 26.04368553,
+    "elevation_m": -1014.5479,
+    "datenum": 734516.8333333334,
+    "date": "2011-01-13T20:00:00"
+   },
+   {
+    "target": "7A8P",
+    "lat": 63.65458927,
+    "lon": 26.03929962,
+    "elevation_m": -1064.5477,
+    "datenum": 734516.8333333334,
+    "date": "2011-01-13T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734516.8333333334,
+    "date": "2011-01-13T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734521.8333333334,
+    "date": "2011-01-18T20:00:00"
+   },
+   {
+    "target": "7F 2-3",
+    "lat": 63.6563095,
+    "lon": 26.03815321,
+    "elevation_m": -1202.0477,
+    "datenum": 734521.8333333334,
+    "date": "2011-01-18T20:00:00"
+   },
+   {
+    "target": "15D4-5",
+    "lat": 63.6560348,
+    "lon": 26.04168396,
+    "elevation_m": -1152.0478,
+    "datenum": 734521.8333333334,
+    "date": "2011-01-18T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734523.8333333334,
+    "date": "2011-01-20T20:00:00"
+   },
+   {
+    "target": "19A10P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -1014.5479,
+    "datenum": 734523.8333333334,
+    "date": "2011-01-20T20:00:00"
+   },
+   {
+    "target": "5A4P",
+    "lat": 63.65449827,
+    "lon": 26.03862339,
+    "elevation_m": -1164.5477,
+    "datenum": 734524.8333333334,
+    "date": "2011-01-21T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734527.8333333334,
+    "date": "2011-01-24T20:00:00"
+   },
+   {
+    "target": "13B5-6",
+    "lat": 63.65523491,
+    "lon": 26.04131162,
+    "elevation_m": -1127.0478,
+    "datenum": 734528.8333333334,
+    "date": "2011-01-25T20:00:00"
+   },
+   {
+    "target": "7A8P",
+    "lat": 63.65458927,
+    "lon": 26.03929962,
+    "elevation_m": -1064.5477,
+    "datenum": 734530.8333333334,
+    "date": "2011-01-27T20:00:00"
+   },
+   {
+    "target": "7F 2-3",
+    "lat": 63.6563095,
+    "lon": 26.03815321,
+    "elevation_m": -1202.0477,
+    "datenum": 734530.8333333334,
+    "date": "2011-01-27T20:00:00"
+   },
+   {
+    "target": "19A11P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -989.5479,
+    "datenum": 734534.8333333334,
+    "date": "2011-01-31T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734534.8333333334,
+    "date": "2011-01-31T20:00:00"
+   },
+   {
+    "target": "15A9P",
+    "lat": 63.65500265,
+    "lon": 26.04237169,
+    "elevation_m": -1039.5478,
+    "datenum": 734535.8333333334,
+    "date": "2011-02-01T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734538.8333333334,
+    "date": "2011-02-04T20:00:00"
+   },
+   {
+    "target": "15A9P",
+    "lat": 63.65500265,
+    "lon": 26.04237169,
+    "elevation_m": -1039.5478,
+    "datenum": 734541.8333333334,
+    "date": "2011-02-07T20:00:00"
+   },
+   {
+    "target": "19A11P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -989.5479,
+    "datenum": 734541.8333333334,
+    "date": "2011-02-07T20:00:00"
+   },
+   {
+    "target": "7F 2-3",
+    "lat": 63.6563095,
+    "lon": 26.03815321,
+    "elevation_m": -1202.0477,
+    "datenum": 734541.8333333334,
+    "date": "2011-02-07T20:00:00"
+   },
+   {
+    "target": "19A10P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -1014.5479,
+    "datenum": 734542.8333333334,
+    "date": "2011-02-08T20:00:00"
+   },
+   {
+    "target": "5B4-5",
+    "lat": 63.65484232,
+    "lon": 26.03839412,
+    "elevation_m": -1152.0477,
+    "datenum": 734542.8333333334,
+    "date": "2011-02-08T20:00:00"
+   },
+   {
+    "target": "9 B4P",
+    "lat": 63.65502432,
+    "lon": 26.03974658,
+    "elevation_m": -1164.5477,
+    "datenum": 734542.8333333334,
+    "date": "2011-02-08T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734542.8333333334,
+    "date": "2011-02-08T20:00:00"
+   },
+   {
+    "target": "5B4-5",
+    "lat": 63.65484232,
+    "lon": 26.03839412,
+    "elevation_m": -1152.0477,
+    "datenum": 734544.8333333334,
+    "date": "2011-02-10T20:00:00"
+   },
+   {
+    "target": "7F 2-3",
+    "lat": 63.6563095,
+    "lon": 26.03815321,
+    "elevation_m": -1202.0477,
+    "datenum": 734544.8333333334,
+    "date": "2011-02-10T20:00:00"
+   },
+   {
+    "target": "13B5-6",
+    "lat": 63.65523491,
+    "lon": 26.04131162,
+    "elevation_m": -1127.0478,
+    "datenum": 734544.8333333334,
+    "date": "2011-02-10T20:00:00"
+   },
+   {
+    "target": "5B4-5",
+    "lat": 63.65484232,
+    "lon": 26.03839412,
+    "elevation_m": -1152.0477,
+    "datenum": 734545.8333333334,
+    "date": "2011-02-11T20:00:00"
+   },
+   {
+    "target": "19A10P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -1014.5479,
+    "datenum": 734549.8333333334,
+    "date": "2011-02-15T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734549.8333333334,
+    "date": "2011-02-15T20:00:00"
+   },
+   {
+    "target": "3C3-4",
+    "lat": 63.65509535,
+    "lon": 26.03748858,
+    "elevation_m": -1177.0477,
+    "datenum": 734549.8333333334,
+    "date": "2011-02-15T20:00:00"
+   },
+   {
+    "target": "19A11P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -989.5479,
+    "datenum": 734549.8333333334,
+    "date": "2011-02-15T20:00:00"
+   },
+   {
+    "target": "12B7-8",
+    "lat": 63.65518812,
+    "lon": 26.04096384,
+    "elevation_m": -1077.0478,
+    "datenum": 734550.8333333334,
+    "date": "2011-02-16T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734550.8333333334,
+    "date": "2011-02-16T20:00:00"
+   },
+   {
+    "target": "15A9P",
+    "lat": 63.65500265,
+    "lon": 26.04237169,
+    "elevation_m": -1039.5478,
+    "datenum": 734550.8333333334,
+    "date": "2011-02-16T20:00:00"
+   },
+   {
+    "target": "5B4-5",
+    "lat": 63.65484232,
+    "lon": 26.03839412,
+    "elevation_m": -1152.0477,
+    "datenum": 734551.8333333334,
+    "date": "2011-02-17T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734551.8333333334,
+    "date": "2011-02-17T20:00:00"
+   },
+   {
+    "target": "5B4-5",
+    "lat": 63.65484232,
+    "lon": 26.03839412,
+    "elevation_m": -1152.0477,
+    "datenum": 734551.8333333334,
+    "date": "2011-02-17T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734551.8333333334,
+    "date": "2011-02-17T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734555.8333333334,
+    "date": "2011-02-21T20:00:00"
+   },
+   {
+    "target": "13B5-6",
+    "lat": 63.65523491,
+    "lon": 26.04131162,
+    "elevation_m": -1127.0478,
+    "datenum": 734555.8333333334,
+    "date": "2011-02-21T20:00:00"
+   },
+   {
+    "target": "5B4-5",
+    "lat": 63.65484232,
+    "lon": 26.03839412,
+    "elevation_m": -1152.0477,
+    "datenum": 734555.8333333334,
+    "date": "2011-02-21T20:00:00"
+   },
+   {
+    "target": "13B5-6",
+    "lat": 63.65523491,
+    "lon": 26.04131162,
+    "elevation_m": -1127.0478,
+    "datenum": 734555.8333333334,
+    "date": "2011-02-21T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734555.8333333334,
+    "date": "2011-02-21T20:00:00"
+   },
+   {
+    "target": "5B4-5",
+    "lat": 63.65484232,
+    "lon": 26.03839412,
+    "elevation_m": -1152.0477,
+    "datenum": 734555.8333333334,
+    "date": "2011-02-21T20:00:00"
+   },
+   {
+    "target": "19A10P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -1014.5479,
+    "datenum": 734558.8333333334,
+    "date": "2011-02-24T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734558.8333333334,
+    "date": "2011-02-24T20:00:00"
+   },
+   {
+    "target": "15D4-5",
+    "lat": 63.6560348,
+    "lon": 26.04168396,
+    "elevation_m": -1152.0478,
+    "datenum": 734558.8333333334,
+    "date": "2011-02-24T20:00:00"
+   },
+   {
+    "target": "19A11P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -989.5479,
+    "datenum": 734559.8333333334,
+    "date": "2011-02-25T20:00:00"
+   },
+   {
+    "target": "11 A2P",
+    "lat": 63.65477907,
+    "lon": 26.04071006,
+    "elevation_m": -1214.5478,
+    "datenum": 734559.8333333334,
+    "date": "2011-02-25T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734559.8333333334,
+    "date": "2011-02-25T20:00:00"
+   },
+   {
+    "target": "5B4-5",
+    "lat": 63.65484232,
+    "lon": 26.03839412,
+    "elevation_m": -1152.0477,
+    "datenum": 734562.8333333334,
+    "date": "2011-02-28T20:00:00"
+   },
+   {
+    "target": "12B7-8",
+    "lat": 63.65518812,
+    "lon": 26.04096384,
+    "elevation_m": -1077.0478,
+    "datenum": 734562.8333333334,
+    "date": "2011-02-28T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734563.8333333334,
+    "date": "2011-03-01T20:00:00"
+   },
+   {
+    "target": "15D4-5",
+    "lat": 63.6560348,
+    "lon": 26.04168396,
+    "elevation_m": -1152.0478,
+    "datenum": 734563.8333333334,
+    "date": "2011-03-01T20:00:00"
+   },
+   {
+    "target": "19A10P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -1014.5479,
+    "datenum": 734564.8333333334,
+    "date": "2011-03-02T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734564.8333333334,
+    "date": "2011-03-02T20:00:00"
+   },
+   {
+    "target": "5B4-5",
+    "lat": 63.65484232,
+    "lon": 26.03839412,
+    "elevation_m": -1152.0477,
+    "datenum": 734565.8333333334,
+    "date": "2011-03-03T20:00:00"
+   },
+   {
+    "target": "7F 2-3",
+    "lat": 63.6563095,
+    "lon": 26.03815321,
+    "elevation_m": -1202.0477,
+    "datenum": 734565.8333333334,
+    "date": "2011-03-03T20:00:00"
+   },
+   {
+    "target": "19A11P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -989.5479,
+    "datenum": 734565.8333333334,
+    "date": "2011-03-03T20:00:00"
+   },
+   {
+    "target": "13B5P",
+    "lat": 63.65523491,
+    "lon": 26.04131162,
+    "elevation_m": -1139.5478,
+    "datenum": 734569.8333333334,
+    "date": "2011-03-07T20:00:00"
+   },
+   {
+    "target": "7C6-7",
+    "lat": 63.65527736,
+    "lon": 26.03884107,
+    "elevation_m": -1102.0477,
+    "datenum": 734570.8333333334,
+    "date": "2011-03-08T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734571.8333333334,
+    "date": "2011-03-09T20:00:00"
+   },
+   {
+    "target": "5B4-5",
+    "lat": 63.65484232,
+    "lon": 26.03839412,
+    "elevation_m": -1152.0477,
+    "datenum": 734571.8333333334,
+    "date": "2011-03-09T20:00:00"
+   },
+   {
+    "target": "7C6-7",
+    "lat": 63.65527736,
+    "lon": 26.03884107,
+    "elevation_m": -1102.0477,
+    "datenum": 734571.8333333334,
+    "date": "2011-03-09T20:00:00"
+   },
+   {
+    "target": "7C6-7",
+    "lat": 63.65527736,
+    "lon": 26.03884107,
+    "elevation_m": -1102.0477,
+    "datenum": 734572.8333333334,
+    "date": "2011-03-10T20:00:00"
+   },
+   {
+    "target": "19A10P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -1014.5479,
+    "datenum": 734572.8333333334,
+    "date": "2011-03-10T20:00:00"
+   },
+   {
+    "target": "13B5P",
+    "lat": 63.65523491,
+    "lon": 26.04131162,
+    "elevation_m": -1139.5478,
+    "datenum": 734573.8333333334,
+    "date": "2011-03-11T20:00:00"
+   },
+   {
+    "target": "7C6-7",
+    "lat": 63.65527736,
+    "lon": 26.03884107,
+    "elevation_m": -1102.0477,
+    "datenum": 734573.8333333334,
+    "date": "2011-03-11T20:00:00"
+   },
+   {
+    "target": "7F 2-3",
+    "lat": 63.6563095,
+    "lon": 26.03815321,
+    "elevation_m": -1202.0477,
+    "datenum": 734573.8333333334,
+    "date": "2011-03-11T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734576.8333333334,
+    "date": "2011-03-14T20:00:00"
+   },
+   {
+    "target": "15D4-5",
+    "lat": 63.6560348,
+    "lon": 26.04168396,
+    "elevation_m": -1152.0478,
+    "datenum": 734576.8333333334,
+    "date": "2011-03-14T20:00:00"
+   },
+   {
+    "target": "15B8-9",
+    "lat": 63.6553467,
+    "lon": 26.04214244,
+    "elevation_m": -1052.0478,
+    "datenum": 734577.8333333334,
+    "date": "2011-03-15T20:00:00"
+   },
+   {
+    "target": "7C6-7",
+    "lat": 63.65527736,
+    "lon": 26.03884107,
+    "elevation_m": -1102.0477,
+    "datenum": 734577.8333333334,
+    "date": "2011-03-15T20:00:00"
+   },
+   {
+    "target": "19A11P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -989.5479,
+    "datenum": 734577.8333333334,
+    "date": "2011-03-15T20:00:00"
+   },
+   {
+    "target": "17B8P",
+    "lat": 63.65545848,
+    "lon": 26.04297326,
+    "elevation_m": -1064.5478,
+    "datenum": 734577.8333333334,
+    "date": "2011-03-15T20:00:00"
+   },
+   {
+    "target": "15B8-9",
+    "lat": 63.6553467,
+    "lon": 26.04214244,
+    "elevation_m": -1052.0478,
+    "datenum": 734578.8333333334,
+    "date": "2011-03-16T20:00:00"
+   },
+   {
+    "target": "7C6-7",
+    "lat": 63.65527736,
+    "lon": 26.03884107,
+    "elevation_m": -1102.0477,
+    "datenum": 734578.8333333334,
+    "date": "2011-03-16T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734578.8333333334,
+    "date": "2011-03-16T20:00:00"
+   },
+   {
+    "target": "15B8-9",
+    "lat": 63.6553467,
+    "lon": 26.04214244,
+    "elevation_m": -1052.0478,
+    "datenum": 734579.8333333334,
+    "date": "2011-03-17T20:00:00"
+   },
+   {
+    "target": "7C6-7",
+    "lat": 63.65527736,
+    "lon": 26.03884107,
+    "elevation_m": -1102.0477,
+    "datenum": 734583.8333333334,
+    "date": "2011-03-21T20:00:00"
+   },
+   {
+    "target": "15D4-5",
+    "lat": 63.6560348,
+    "lon": 26.04168396,
+    "elevation_m": -1152.0478,
+    "datenum": 734583.8333333334,
+    "date": "2011-03-21T20:00:00"
+   },
+   {
+    "target": "13A6P",
+    "lat": 63.65489086,
+    "lon": 26.04154086,
+    "elevation_m": -1114.5478,
+    "datenum": 734583.8333333334,
+    "date": "2011-03-21T20:00:00"
+   },
+   {
+    "target": "15B8-9",
+    "lat": 63.6553467,
+    "lon": 26.04214244,
+    "elevation_m": -1052.0478,
+    "datenum": 734584.8333333334,
+    "date": "2011-03-22T20:00:00"
+   },
+   {
+    "target": "5B4-5",
+    "lat": 63.65484232,
+    "lon": 26.03839412,
+    "elevation_m": -1152.0477,
+    "datenum": 734584.8333333334,
+    "date": "2011-03-22T20:00:00"
+   },
+   {
+    "target": "19A11P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -989.5479,
+    "datenum": 734584.8333333334,
+    "date": "2011-03-22T20:00:00"
+   },
+   {
+    "target": "7C6-7",
+    "lat": 63.65527736,
+    "lon": 26.03884107,
+    "elevation_m": -1102.0477,
+    "datenum": 734584.8333333334,
+    "date": "2011-03-22T20:00:00"
+   },
+   {
+    "target": "19A10P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -1014.5479,
+    "datenum": 734584.8333333334,
+    "date": "2011-03-22T20:00:00"
+   },
+   {
+    "target": "7F 2-3",
+    "lat": 63.6563095,
+    "lon": 26.03815321,
+    "elevation_m": -1202.0477,
+    "datenum": 734584.8333333334,
+    "date": "2011-03-22T20:00:00"
+   },
+   {
+    "target": "13B5P",
+    "lat": 63.65523491,
+    "lon": 26.04131162,
+    "elevation_m": -1139.5478,
+    "datenum": 734585.8333333334,
+    "date": "2011-03-23T20:00:00"
+   },
+   {
+    "target": "17B8P",
+    "lat": 63.65545848,
+    "lon": 26.04297326,
+    "elevation_m": -1064.5478,
+    "datenum": 734585.8333333334,
+    "date": "2011-03-23T20:00:00"
+   },
+   {
+    "target": "17B8P",
+    "lat": 63.65545848,
+    "lon": 26.04297326,
+    "elevation_m": -1064.5478,
+    "datenum": 734585.8333333334,
+    "date": "2011-03-23T20:00:00"
+   },
+   {
+    "target": "15B8-9",
+    "lat": 63.6553467,
+    "lon": 26.04214244,
+    "elevation_m": -1052.0478,
+    "datenum": 734585.8333333334,
+    "date": "2011-03-23T20:00:00"
+   },
+   {
+    "target": "13B5P",
+    "lat": 63.65523491,
+    "lon": 26.04131162,
+    "elevation_m": -1139.5478,
+    "datenum": 734585.8333333334,
+    "date": "2011-03-23T20:00:00"
+   },
+   {
+    "target": "15B8-9",
+    "lat": 63.6553467,
+    "lon": 26.04214244,
+    "elevation_m": -1052.0478,
+    "datenum": 734585.8333333334,
+    "date": "2011-03-23T20:00:00"
+   },
+   {
+    "target": "7C6-7",
+    "lat": 63.65527736,
+    "lon": 26.03884107,
+    "elevation_m": -1102.0477,
+    "datenum": 734586.8333333334,
+    "date": "2011-03-24T20:00:00"
+   },
+   {
+    "target": "15B8-9",
+    "lat": 63.6553467,
+    "lon": 26.04214244,
+    "elevation_m": -1052.0478,
+    "datenum": 734587.8333333334,
+    "date": "2011-03-25T20:00:00"
+   },
+   {
+    "target": "15B8-9",
+    "lat": 63.6553467,
+    "lon": 26.04214244,
+    "elevation_m": -1052.0478,
+    "datenum": 734591.7916666666,
+    "date": "2011-03-29T18:59:59"
+   },
+   {
+    "target": "7C6-7",
+    "lat": 63.65527736,
+    "lon": 26.03884107,
+    "elevation_m": -1102.0477,
+    "datenum": 734591.7916666666,
+    "date": "2011-03-29T18:59:59"
+   },
+   {
+    "target": "15D 4-5",
+    "lat": 63.6560348,
+    "lon": 26.04168396,
+    "elevation_m": -1164.5478,
+    "datenum": 734591.7916666666,
+    "date": "2011-03-29T18:59:59"
+   },
+   {
+    "target": "17B8P",
+    "lat": 63.65545848,
+    "lon": 26.04297326,
+    "elevation_m": -1064.5478,
+    "datenum": 734592.7916666666,
+    "date": "2011-03-30T18:59:59"
+   },
+   {
+    "target": "19A10P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -1014.5479,
+    "datenum": 734592.7916666666,
+    "date": "2011-03-30T18:59:59"
+   },
+   {
+    "target": "19A11P",
+    "lat": 63.65522619,
+    "lon": 26.04403332,
+    "elevation_m": -989.5479,
+    "datenum": 734592.7916666666,
+    "date": "2011-03-30T18:59:59"
+   },
+   {
+    "target": "13B5P",
+    "lat": 63.65523491,
+    "lon": 26.04131162,
+    "elevation_m": -1139.5478,
+    "datenum": 734592.7916666666,
+    "date": "2011-03-30T18:59:59"
+   }
+  ],
+  "source": "GDF_Pyhasalmi_blast_information.mat",
+  "quality": "OK_MEASURED",
+  "note": "approximate locations per platform description"
+ },
+ "crs": "EPSG:7423",
+ "timezone": "EET(Europe/Helsinki); blast file uses UTC"
+}

@@ -1,0 +1,21 @@
+rule_version: pyhasalmi-v1
+mine_id: pyhasalmi
+# D07 pure-code lookup (ARCH §6.5, §10.3). LLM has no write permission.
+L_SD:
+  MEDIUM: 0.5
+  HIGH: 1.0
+notes: >
+  P0 placeholder thresholds; must be refit per mine/per lithology.
+  Caps: L-SD unavailable -> max LOW; UNCALIBRATED -> max MEDIUM, HIGH forbidden.
+  HIGH additionally requires calibrated e0 + approved=true (HITL).
+D04:
+  stress_percentile_P0: 0.75
+T_gate:
+  N_min: 50
+  span_days_min: 7
+# K3 bounds (P1: dispatch/verify 门控, ARCH §4.2-4.3). 禁飞围栏为矿区平面矩形占位.
+bounds:
+  geofence_xy: [[0, -5000], [13000, -5000], [13000, 4500], [0, 4500]]
+  alt_max_m: 120.0
+  payload_whitelist: [camera, lidar-lite, gas-sniffer]
+  frame_cap_3d: 300

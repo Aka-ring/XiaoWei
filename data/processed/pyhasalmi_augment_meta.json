@@ -1,0 +1,16 @@
+{
+ "n": 8113,
+ "e0": 0.06281305278618236,
+ "e0_n": 7132,
+ "mu_Pa": 33075000000.0,
+ "vs_ms": 3500.0,
+ "rho_kgm3": 2700.0,
+ "lith_counts": {
+  "felsic_host": 7261,
+  "metased_gneiss": 807,
+  "mafic_host": 45
+ },
+ "event_frozen": true,
+ "snr_ppv": "kept None, need waveform computation",
+ "quality": "ctx OK_ASSUMED except mu OK_MEASURED"
+}

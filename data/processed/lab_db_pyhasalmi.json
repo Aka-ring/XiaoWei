@@ -1,0 +1,96 @@
+[
+  {
+    "CEF_lab_kJm3": 38.0,
+    "UCS_MPa": [
+      155,
+      165,
+      172,
+      180,
+      192
+    ],
+    "k": 0.75,
+    "lithology": "felsic_host",
+    "note": "试件级对照，禁直套事件；区间待本矿单轴替换为OK_MEASURED",
+    "quality": "OK_ASSUMED",
+    "representative_codes": [
+      "HVULK",
+      "HVULK_EJ",
+      "PORFYYRIJUONET",
+      "KVJ",
+      "QUATZI"
+    ],
+    "source": "lit-bounds: Pyhasalmi felsic volcanics UCS 150-190MPa (Vihinen et al.; mine reports range)",
+    "WET_P": 6.5
+  },
+  {
+    "CEF_lab_kJm3": 30.0,
+    "UCS_MPa": [
+      125,
+      135,
+      142,
+      150,
+      165
+    ],
+    "k": 0.72,
+    "lithology": "mafic_host",
+    "note": "试件级对照，禁直套事件；区间待本矿单轴替换为OK_MEASURED",
+    "quality": "OK_ASSUMED",
+    "representative_codes": [
+      "EVULK",
+      "EJ",
+      "AMFI",
+      "GABRO"
+    ],
+    "source": "lit-bounds: Pyhasalmi mafic volcanics/dikes UCS 125-165MPa",
+    "WET_P": 5.0
+  },
+  {
+    "CEF_lab_kJm3": 20.0,
+    "UCS_MPa": [
+      100,
+      110,
+      120,
+      130,
+      142
+    ],
+    "k": 0.68,
+    "lithology": "metased_gneiss",
+    "note": "试件级对照，禁直套事件；区间待本矿单轴替换为OK_MEASURED",
+    "quality": "OK_ASSUMED",
+    "representative_codes": [
+      "KGN",
+      "KRDGN",
+      "SERKVT",
+      "SERL",
+      "BTL",
+      "PG",
+      "GRAN",
+      "TON"
+    ],
+    "source": "lit-bounds: Pyhasalmi mica/cordierite gneiss + pegmatite UCS 100-142MPa",
+    "WET_P": 3.5
+  },
+  {
+    "CEF_lab_kJm3": 25.0,
+    "UCS_MPa": [
+      85,
+      95,
+      110,
+      120,
+      135
+    ],
+    "k": 0.7,
+    "lithology": "massive_sulphide_ore",
+    "note": "试件级对照，禁直套事件；矿体强度低但储能结构特殊，阈值禁跨矿，待本矿单轴替换",
+    "quality": "OK_ASSUMED",
+    "representative_codes": [
+      "SKMA",
+      "ZNSSKMA",
+      "ZNSMA",
+      "SKCUKMA",
+      "FEKMA"
+    ],
+    "source": "lit-bounds: Pyhasalmi massive/disseminated sulphide ore UCS 85-135MPa",
+    "WET_P": 4.0
+  }
+]

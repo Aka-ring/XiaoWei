@@ -1,0 +1,12 @@
+profile: pyhasalmi-v1
+mine_id: pyhasalmi
+formula_version: v2.0
+rule_version: pyhasalmi-v1
+ctx_defaults:
+  mu: 33075000000.0
+  vs: 3500.0
+  rho: 2700.0
+  e0: 0.06281305278618236
+  e0_calibrated: false # P0 placeholder: false -> L-SD UNCALIBRATED, D07 cap MEDIUM, HIGH forbidden
+  network_version: EPOS-PYHASALMI
+notes: mine-isolated; thresholds never migrate across mines (ARCH §10.4)

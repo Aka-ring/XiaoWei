@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "digital-chief"
+version = "0.1.0"
+description = "数字总工 V1 - 判据解算 + LLM COT + 决策 Agent (P0)"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6",
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "altair>=5.0",
+    "streamlit>=1.30",
+    "httpx>=0.27",
+    "openai>=1.30",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+    "hypothesis>=1.95",
+]
+# P1 可选：图检索（P0 用 SQLite FTS5，见 .env.example RAG_BACKEND=fts5）
+graph = [
+    "neo4j>=5.20",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["kernel*", "app*"]
+exclude = ["scripts*", "tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "scripts"]
+addopts = "-v --tb=short"

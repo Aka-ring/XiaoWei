@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.pytest_cache/
+__pycache__/
+*.pyc
+.venv/
+.venv
+.env
+*.mseed
+data/raw/
+._*
+.DS_Store
+data/audit.db
+data/hitl.db
